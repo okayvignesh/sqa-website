@@ -1,6 +1,6 @@
 /* footer.css: the ground the footer stands on.
    Under the links sits a horizon: the top of a very large circle, with the eight technologies standing
-   on its edge and the SimplifyQA wordmark rising behind it. A "run" crosses the horizon from left to
+   on its edge as glossy tiles that carry their own logos, and the SimplifyQA wordmark rising behind it. A "run" crosses the horizon from left to
    right; each technology it passes turns green, and when it has passed them all a light crosses the
    wordmark. Near the pointer the wordmark takes the brand colour.
    All of it is decoration (aria-hidden), it stands still for people who ask for less motion, and it
@@ -12,7 +12,7 @@
 
 .ft-horizon{
   --R:min(120vw,1900px);                 /* radius of the circle */
-  --tile:clamp(30px,3.1vw,46px);         /* a technology tile */
+  --tile:clamp(38px,4.4vw,64px);         /* a technology tile */
   --W:min(56vw,800px);                   /* width of the wordmark */
   --drop:min(3.4vw,49px);                /* how far the circle has fallen away at the wordmark's corners */
   --top:calc(var(--tile)/2 + 18px);      /* where the top of the circle sits */
@@ -22,7 +22,8 @@
   /* cut at the sides and the bottom only, so the glow above the horizon can fade out upwards */
   clip-path:inset(-240px 0 0 0);
 }
-@media (max-width:640px){.ft-horizon{--W:78vw;--drop:6.6vw}}
+/* on a phone the tiles are a little smaller, so eight of them stand side by side with air between */
+@media (max-width:640px){.ft-horizon{--W:74vw;--drop:6vw;--tile:34px}}
 
 /* the circle: a hairline edge, a soft glow where it meets the sky, dots that fade as it falls away */
 .ft-dome{position:absolute;left:50%;top:var(--top);width:calc(var(--R)*2);height:calc(var(--R)*2);margin-left:calc(var(--R)*-1);border-radius:50%;
@@ -35,11 +36,29 @@
 .ft-arc{position:absolute;left:50%;top:var(--top);width:0;height:0}
 .ft-t{position:absolute;left:0;top:0;width:var(--tile);height:var(--tile);margin:calc(var(--tile)/-2) 0 0 calc(var(--tile)/-2);
   transform-origin:50% calc(var(--R) + var(--tile)/2);transform:rotate(var(--a))}
-.ft-t i{position:absolute;inset:0;display:grid;place-items:center;border-radius:28%;background:#fff;border:1px solid rgba(15,19,34,.1);
-  box-shadow:0 6px 16px -8px rgba(15,19,34,.28);color:var(--c);transform:rotate(calc(var(--a)*-1))}
-.ft-t svg{display:block;width:52%;height:52%}
+/* turned back upright, so a tile and its tick stand straight wherever they are on the edge */
+.ft-u{position:absolute;inset:0;transform:rotate(calc(var(--a)*-1))}
+/* a glossy tile: a light face, a highlight across its upper half, a soft shadow under it */
+.ft-u i{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;border-radius:25%;
+  background:linear-gradient(160deg,#fff 0%,#F3F4F8 55%,#DCDFE8 100%);
+  box-shadow:0 12px 22px -10px rgba(15,19,34,.5),0 0 0 1px rgba(15,19,34,.07),inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -5px 9px rgba(15,19,34,.08)}
+.ft-u i::before{content:'';position:absolute;left:-10%;right:-10%;top:-34%;height:78%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,0))}
+/* the light that slides across a tile as the run passes it */
+.ft-u i::after{content:'';position:absolute;top:-30%;bottom:-30%;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);transform:skewX(-20deg) translateX(-190%)}
+.ft-u img{position:relative;display:block;width:62%;height:62%;object-fit:contain;-webkit-user-drag:none;user-select:none}
+.ft-u i.ios img{width:84%;height:84%}
+.ft-u i.mainframe img{width:74%;height:74%;border-radius:8%}
+.ft-u i.desktop img,.ft-u i.db img,.ft-u i.web img{width:66%;height:66%}
+.ft-u i.api img{width:72%;height:72%}
+/* SAP: drawn, because the site holds no SAP logo file */
+.ft-u i.sap{background:linear-gradient(160deg,#35C0FF 0%,#1487E0 55%,#0A5FB4 100%)}
+.ft-u i.sap::before{background:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,0))}
+.ft-u i.sap b{position:relative;font:800 calc(var(--tile)*.34)/1 var(--font-geist),'Geist','Inter',-apple-system,'Segoe UI',sans-serif;letter-spacing:-.02em;color:#fff}
+/* the ring round a tile: blue while the run is on it, green once it has passed */
+.ft-u::before{content:'';position:absolute;inset:-4px;border-radius:29%;border:2px solid transparent;opacity:0}
+@media (max-width:640px){.ft-u::before{inset:-3px;border-width:1.5px}}
 /* the green tick a tile gets when the run has passed it */
-.ft-t i::after{content:'';position:absolute;right:-16%;top:-16%;width:40%;height:40%;border-radius:50%;border:2px solid #fff;transform:scale(0);
+.ft-u em{position:absolute;right:-12%;top:-12%;width:36%;height:36%;border-radius:50%;border:2px solid #fff;transform:scale(0);box-shadow:0 2px 5px rgba(15,19,34,.25);
   background:#1AAA55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.8 6.3l2.1 2.1 4.3-4.6'/%3E%3C/svg%3E") center/78% no-repeat}
 
 /* the run: a short red streak with a bright head, travelling along the edge */
@@ -58,17 +77,14 @@
 
 /* one turn takes ten seconds: the run crosses in the first six, the light crosses the wordmark after it */
 @keyframes ftRun{0%{transform:rotate(-27deg);opacity:0}4%{transform:rotate(-27deg);opacity:1}58%{transform:rotate(27deg);opacity:1}61%,100%{transform:rotate(27deg);opacity:0}}
-@keyframes ftTile{
-  0%,100%{border-color:rgba(15,19,34,.1);box-shadow:0 6px 16px -8px rgba(15,19,34,.28),0 0 0 0 rgba(76,165,229,0)}
-  1.5%,3%{border-color:#4CA5E5;box-shadow:0 6px 16px -8px rgba(15,19,34,.28),0 0 0 5px rgba(76,165,229,.22)}
-  6%,54%{border-color:#8ED9A6;box-shadow:0 6px 16px -8px rgba(15,19,34,.28),0 0 0 0 rgba(26,170,85,0)}
-  64%{border-color:rgba(15,19,34,.1)}
-}
+@keyframes ftRing{0%,100%{opacity:0;border-color:#4CA5E5}1.5%,3.5%{opacity:1;border-color:#4CA5E5}6%,54%{opacity:.85;border-color:#63C987}64%{opacity:0;border-color:#63C987}}
+@keyframes ftGloss{0%,3%{transform:skewX(-20deg) translateX(-190%)}10%,100%{transform:skewX(-20deg) translateX(420%)}}
 @keyframes ftTick{0%,4%{transform:scale(0)}7%{transform:scale(1.18)}9.5%,54%{transform:scale(1)}62%,100%{transform:scale(0)}}
 @keyframes ftShine{0%,58%{background-position:110% 0,0 0}88%,100%{background-position:-10% 0,0 0}}
 @media (prefers-reduced-motion:no-preference){
   .ft-horizon.live .ft-run{animation:ftRun 10s linear infinite}
-  .ft-horizon.live .ft-t i{animation:ftTile 10s linear var(--d,0s) infinite}
-  .ft-horizon.live .ft-t i::after{animation:ftTick 10s linear var(--d,0s) infinite}
+  .ft-horizon.live .ft-u::before{animation:ftRing 10s linear var(--d,0s) infinite}
+  .ft-horizon.live .ft-u i::after{animation:ftGloss 10s linear var(--d,0s) infinite}
+  .ft-horizon.live .ft-u em{animation:ftTick 10s linear var(--d,0s) infinite}
   .ft-horizon.live .ft-word{animation:ftShine 10s linear infinite}
 }

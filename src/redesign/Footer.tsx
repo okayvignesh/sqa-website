@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Linkedin } from 'lucide-react';
 import { COMPANY } from './live/company';
-import { ic } from './live/stage/kit';
 import { TECH } from './live/stage/scenes';
 import './footer.css';
 
@@ -114,13 +113,26 @@ function Horizon() {
     <div ref={root} className="ft-horizon" aria-hidden>
       <div className="ft-dome" />
       <div className="ft-arc">
+        {/* Each tile carries the technology's own logo from /public/stage/tech. There is no SAP logo
+            file on the site, so SAP is a drawn tile; put sap.svg in that folder and treat it like the rest
+            to replace it. */}
         {Object.keys(TECH).map((key, n) => (
           <span
             key={key}
             className="ft-t"
-            style={{ '--a': `${STANDS[n]}deg`, '--d': `${(0.4 + (STANDS[n] + 27) / 10).toFixed(1)}s`, '--c': TECH[key][1] } as CSSProperties}
+            style={{ '--a': `${STANDS[n]}deg`, '--d': `${(0.4 + (STANDS[n] + 27) / 10).toFixed(1)}s` } as CSSProperties}
           >
-            <i dangerouslySetInnerHTML={{ __html: ic(key) }} />
+            <span className="ft-u">
+              <i className={key}>
+                {key === 'sap' ? (
+                  <b>SAP</b>
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={`/stage/tech/${key}.svg`} alt="" loading="lazy" decoding="async" draggable={false} />
+                )}
+              </i>
+              <em />
+            </span>
           </span>
         ))}
         <span className="ft-run" />

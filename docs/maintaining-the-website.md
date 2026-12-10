@@ -37,6 +37,7 @@ Nothing else runs. There is no separate back-end service and no content system t
 | What is coming, and the vision | A developer, after the Product Owner agrees the wording | `ROADMAP` and `VISION` in `src/redesign/live/data.ts` |
 | Navigation and footer links | A developer | `src/redesign/Navbar.tsx`, `src/redesign/Footer.tsx` |
 | The footer's ground (the horizon, the technology tiles, the wordmark) | A developer | `Horizon` in `src/redesign/Footer.tsx`, styled in `src/redesign/footer.css` |
+| A technology logo on the footer | A developer | one file per technology in `public/stage/tech/` (`web.svg`, `android.svg`, ...). SAP is a drawn tile until a `sap.svg` is supplied |
 | Who receives enquiries | A developer, or DevOps | the four people in `DEFAULT_NOTIFY_TO` (`src/lib/mailer.ts`); `ENQUIRY_NOTIFY_TO` replaces the list without a code change |
 | The calendar, mail settings | DevOps | environment settings, listed in `.env.local.example` |
 | A new admin login | A developer or DevOps | `ADMIN_EMAIL=… ADMIN_PASSWORD=… npm run seed:admin` |
