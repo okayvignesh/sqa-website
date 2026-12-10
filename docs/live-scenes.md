@@ -82,7 +82,7 @@ All are in `.env.local.example`.
 | `AUTH_SECRET` | Yes | Admin sessions, and the token that lets a visitor's browser report a booked slot. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE` | For email | The mail service. |
 | `ENQUIRY_FROM` | For email | The address mail is sent from. |
-| `ENQUIRY_NOTIFY_TO` | For email | Who receives each new enquiry; several addresses with commas. |
+| `ENQUIRY_NOTIFY_TO` | Optional | Who receives each new enquiry; several addresses with commas. Left empty, it goes to the four people listed in `src/lib/mailer.ts`. |
 | `ENQUIRY_ACK` | Optional | `0` stops the acknowledgement to the visitor. |
 | `ENQUIRY_WEBHOOK_URL`, `ENQUIRY_WEBHOOK_FORMAT` | Optional | A Teams, Slack or Google Chat channel, or an automation tool. |
 | `NEXT_PUBLIC_DEMO_CALENDAR_URL` | Optional | The calendar shown after the form. |

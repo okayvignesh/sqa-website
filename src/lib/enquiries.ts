@@ -4,7 +4,7 @@
 
    Where an enquiry goes:
      1. MongoDB (MONGODB_URI)            the list at /admin/enquiries
-     2. Email (SMTP_* + ENQUIRY_NOTIFY_TO) the team's mailbox
+     2. Email (SMTP_*)                    the people who receive enquiries (see mailer.ts)
      3. Webhook (ENQUIRY_WEBHOOK_URL)     a Teams, Slack or Google Chat channel, or an automation tool
    Any one of the three counts as delivered. The visitor also gets an acknowledgement by email. */
 
@@ -149,10 +149,10 @@ export async function notifyByEmail(e: Saved): Promise<{ sent: boolean; error?: 
 export async function acknowledge(e: Saved): Promise<{ sent: boolean; error?: string }> {
   if (!mailConfigured() || process.env.ENQUIRY_ACK === '0') return { sent: false, error: 'acknowledgement is off' };
   const first = e.name.split(/\s+/)[0];
-  const team = notifyRecipients()[0];
   return sendMail({
     to: e.email,
-    replyTo: team,
+    // a reply from the visitor reaches everyone who received the enquiry
+    replyTo: notifyRecipients(),
     subject: `We have your ${what(e)} (${e.reference})`,
     text: [
       `Hi ${first},`,

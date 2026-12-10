@@ -33,7 +33,8 @@ Nothing else runs. There is no separate back-end service and no content system t
 | Company facts, leadership, integrations list, security statements | A developer | `src/redesign/live/company.ts` |
 | A demo scene | A developer | `src/redesign/live/stage/scenes.js` |
 | Navigation and footer links | A developer | `src/redesign/Navbar.tsx`, `src/redesign/Footer.tsx` |
-| Who receives enquiries, the calendar, mail settings | DevOps | environment settings, listed in `.env.local.example` |
+| Who receives enquiries | A developer, or DevOps | the four people in `DEFAULT_NOTIFY_TO` (`src/lib/mailer.ts`); `ENQUIRY_NOTIFY_TO` replaces the list without a code change |
+| The calendar, mail settings | DevOps | environment settings, listed in `.env.local.example` |
 | A new admin login | A developer or DevOps | `ADMIN_EMAIL=… ADMIN_PASSWORD=… npm run seed:admin` |
 
 Content written in the admin area goes live at once, with no deployment. Everything in the
@@ -67,8 +68,8 @@ and left out of `/blog`.
 
 1. The visitor chooses "My company" or "Myself", gives a name and an email (and the company,
    for a company), and may add a message.
-2. The site saves the enquiry, emails it to `ENQUIRY_NOTIFY_TO`, posts it to the channel if one
-   is set, and emails the visitor an acknowledgement with a reference.
+2. The site saves the enquiry, emails it to the people who receive enquiries, posts it to the
+   channel if one is set, and emails the visitor an acknowledgement with a reference.
 3. The visitor is shown the calendar. Picking a slot moves the enquiry to "Demo booked".
 4. The sales region is guessed from the visitor's time zone and can be corrected in the list.
 
@@ -90,6 +91,6 @@ npm run build && npm run start       # what production runs
 
 - `npx tsc --noEmit` and `npm run build` pass.
 - Every link on every page answers, no button is without an action, no image is missing.
-- Send one enquiry as a company and one as an individual on the target environment: the
-  team mailbox gets both, the visitor's mailbox gets the acknowledgement, and both show
-  under Admin > Enquiries.
+- Send one enquiry as a company and one as an individual on the target environment: each of
+  the four recipients gets both, the visitor's mailbox gets the acknowledgement, and both
+  show under Admin > Enquiries.
