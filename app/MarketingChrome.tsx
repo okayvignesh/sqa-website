@@ -2,16 +2,14 @@
 
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import Navbar from '../src/redesign/Navbar';
-import Footer from '../src/redesign/Footer';
-import CalendlyModal from '../src/redesign/CalendlyModal';
-import SmoothScroll from './SmoothScroll';
+import Footer, { CompanyBar } from '../src/redesign/Footer';
+import BookDemoModal from '../src/redesign/enquiry/BookDemoModal';
 
 export default function MarketingChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? '/';
   const isAdmin  = pathname === '/admin' || pathname.startsWith('/admin/');
-  const isAgent  = pathname === '/mcp' || pathname.startsWith('/mcp/');
+  const isAgent  = pathname === '/agent' || pathname.startsWith('/agent/');
   const isScroll = pathname === '/scroll' || pathname.startsWith('/scroll/');
 
   // Pages that need a theme override without matching a stable pathname (the
@@ -55,54 +53,17 @@ export default function MarketingChrome({ children }: { children: React.ReactNod
         <Footer />
       )}
 
-      <SmoothScroll />
-
-      {/* Global "Book a demo" modal (opened via `sq:book-demo` event) */}
-      <CalendlyModal />
+      {/* Global "Book a demo" dialog (opened via the `sq:book-demo` event): enquiry form, then the calendar */}
+      <BookDemoModal />
     </div>
   );
 }
 
-function MiniFooter({ variant = 'light' }: { variant?: 'light' | 'dark' | 'scroll' }) {
-  const year = new Date().getFullYear();
-  const dark = variant === 'dark';
-  const scroll = variant === 'scroll';
-  const imgStyle: React.CSSProperties | undefined = scroll
-    ? { filter: 'hue-rotate(-100deg) saturate(1.15) brightness(1.02)' }
-    : undefined;
+function MiniFooter(_props: { variant?: 'light' | 'dark' | 'scroll' }) {
+  // Product pages with their own look still close with the company strip and the rights line.
   return (
-    <footer
-      className="w-full"
-      style={{
-        background: dark ? '#0A0A0F' : 'white',
-        borderTop: dark
-          ? '1px solid rgba(255,255,255,0.08)'
-          : '1px solid rgba(15,19,34,0.06)',
-      }}
-    >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 py-6 flex items-center justify-between">
-        <Link
-          href="/"
-          className="inline-flex items-center"
-          aria-label="SimplifyQA home"
-        >
-          <img
-            src="/simplifyqa-logo-grey.png"
-            alt="SimplifyQA"
-            width={140}
-            height={20}
-            className={`h-4 w-auto select-none ${dark ? 'brightness-0 invert opacity-80' : 'opacity-80'}`}
-            style={imgStyle}
-            draggable={false}
-          />
-        </Link>
-        <p
-          className="text-[12.5px]"
-          style={{ color: dark ? 'rgba(228,228,231,0.55)' : 'rgba(15,19,34,0.45)' }}
-        >
-          © {year} SimplifyQA. All rights reserved.
-        </p>
-      </div>
+    <footer className="w-full">
+      <CompanyBar />
     </footer>
   );
 }

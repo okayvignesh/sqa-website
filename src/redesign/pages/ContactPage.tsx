@@ -6,6 +6,7 @@ import {
 } from '../../design';
 import { offices, supportEmail } from '../data/offices';
 import { BookDemoButton } from '../CalendlyModal';
+import ContactMessage from '../enquiry/ContactMessage';
 
 export default function ContactPage() {
   return (
@@ -23,17 +24,17 @@ export default function ContactPage() {
           <div className="grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-16 items-start">
             <div>
               <Reveal>
-                <Eyebrow icon={<MessageSquare className="w-3.5 h-3.5" />}>Talk to us</Eyebrow>
+                <Eyebrow icon={<MessageSquare className="w-3.5 h-3.5" />}>Contact sales</Eyebrow>
               </Reveal>
               <Reveal delay={0.05}>
                 <h1 className="mt-6 font-display text-display-lg leading-[1.12] pb-[0.06em] text-ink-900 text-balance">
-                  Let's see SimplifyQA on your <span className="gradient-text">real workflows</span>.
+                  Talk to the team behind <span className="gradient-text">SimplifyQA</span>.
                 </h1>
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-5 text-[18px] text-ink-500 leading-relaxed max-w-xl">
-                  Book a 30-minute walkthrough with our solutions team. Real workflows, real
-                  data, real answers, no slideware. We usually reply within an hour.
+                  For a company licence or one for yourself: book a demo or send a message.
+                  A person from our team replies the same working day.
                 </p>
               </Reveal>
 
@@ -63,15 +64,44 @@ export default function ContactPage() {
                   label="Email"
                   value={supportEmail}
                   href={`mailto:${supportEmail}`}
-                  hint="We reply within one business hour."
+                  hint="We reply the same working day."
                 />
                 <BookDemoCard />
                 <ContactCard
                   icon={<Clock className="w-4 h-4" />}
                   label="Response time"
-                  value="Same business day"
-                  hint="Usually much faster during business hours."
+                  value="Same working day"
+                  hint="Monday to Friday."
                 />
+              </div>
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
+      {/* Send a message */}
+      <section id="message" className="relative py-16 sm:py-20 bg-white scroll-mt-24">
+        <Container size="wide">
+          <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-10 lg:gap-16 items-start">
+            <div>
+              <Reveal>
+                <Eyebrow icon={<Mail className="w-3.5 h-3.5" />}>Send a message</Eyebrow>
+              </Reveal>
+              <Reveal delay={0.05}>
+                <h2 className="mt-5 font-display text-display-md text-ink-900 text-balance">
+                  Tell us what you need.
+                </h2>
+              </Reveal>
+              <Reveal delay={0.1}>
+                <p className="mt-4 text-[16px] text-ink-500 leading-relaxed max-w-md">
+                  A question about the product, an enterprise or individual licence, a partnership or
+                  support. Your message goes to our team and you get a reference to quote.
+                </p>
+              </Reveal>
+            </div>
+            <Reveal delay={0.1}>
+              <div className="rounded-3xl bg-white border border-ink-900/[0.06] p-6 sm:p-8 shadow-plate">
+                <ContactMessage />
               </div>
             </Reveal>
           </div>
@@ -167,9 +197,9 @@ function BookDemoCard() {
         <div className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-brand-700">
           Book a live demo
         </div>
-        <div className="text-[15px] font-semibold text-ink-900">30 minutes · pick a slot</div>
+        <div className="text-[15px] font-semibold text-ink-900">Pick a slot that suits you</div>
         <div className="text-[12.5px] text-ink-500 mt-0.5">
-          Solutions engineer + your AE on the call.
+          A solutions engineer runs it on your workflow.
         </div>
       </div>
       <BookDemoButton className="shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full text-[12.5px] font-semibold text-white transition-colors"

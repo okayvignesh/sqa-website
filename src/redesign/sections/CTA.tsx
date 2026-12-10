@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { Container, GradientOrb, Reveal } from '../../design';
 import { BookDemoButton } from '../CalendlyModal';
@@ -19,16 +19,20 @@ export default function CTA() {
             </div>
 
             <div className="relative max-w-3xl">
-              <h2 className="font-display text-display-lg text-white text-balance leading-[1.04]">
+              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-[12px] font-medium backdrop-blur">
+                <Sparkles className="w-3.5 h-3.5 text-brand-300" />
+                Book a demo
+              </span>
+              <h2 className="mt-6 font-display text-display-lg text-white text-balance leading-[1.04]">
                 See SimplifyQA on your <span className="bg-clip-text text-transparent bg-gradient-to-r from-white via-brand-200 to-brand-400">own workflows</span>.
               </h2>
               <p className="mt-5 text-[16.5px] text-white/70 max-w-xl leading-relaxed">
-                30-minute live walkthrough with a solutions engineer. Bring your real tools, real data, real edge cases.
+                A live walkthrough with a solutions engineer. Bring a real workflow and we will record it live.
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row gap-3">
                 <BookDemoButton className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full text-[15px] font-medium text-ink-900 bg-white hover:bg-white/95 hover:-translate-y-px transition-all shadow-[0_10px_30px_-10px_rgba(255,255,255,0.45)]">
-                  Book a personalized demo
+                  Book a demo
                   <ArrowRight className="w-4 h-4" />
                 </BookDemoButton>
                 <Link

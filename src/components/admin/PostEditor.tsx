@@ -40,18 +40,21 @@ const EMPTY: EditablePost = {
   seo: { metaTitle: '', metaDescription: '', ogImage: '' },
 };
 
-const CATEGORIES = ['Engineering', 'Product', 'Customer story', 'Industry', 'AI', 'Quality'];
+const CATEGORIES = ['Engineering', 'Product', 'Customer story', 'Industry', 'AI', 'Quality', 'Newsletter'];
 
 type Props = {
   mode: 'new' | 'edit';
   initial?: EditablePost;
   defaultAuthorName?: string;
+  /** Preselects the category of a new post, e.g. "Newsletter". */
+  defaultCategory?: string;
 };
 
-export default function PostEditor({ mode, initial, defaultAuthorName }: Props) {
+export default function PostEditor({ mode, initial, defaultAuthorName, defaultCategory }: Props) {
   const router = useRouter();
   const [post, setPost] = useState<EditablePost>(() => {
-    const base = initial ?? EMPTY;
+    const base =
+      initial ?? (defaultCategory && CATEGORIES.includes(defaultCategory) ? { ...EMPTY, category: defaultCategory } : EMPTY);
     if (mode === 'new' && defaultAuthorName && !base.author.name) {
       return { ...base, author: { ...base.author, name: defaultAuthorName } };
     }

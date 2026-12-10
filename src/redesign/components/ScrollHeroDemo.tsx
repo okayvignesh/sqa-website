@@ -173,12 +173,11 @@ function WindowChrome({ url, label }: { url: string; label: string }) {
 }
 
 /* Toolbar button */
-function TBtn({
-  children, active, onClick,
-}: { children: React.ReactNode; active?: boolean; onClick?: () => void }) {
+// A toolbar button in the drawn editor. It is part of the picture, so it is not a real button.
+function TBtn({ children, active }: { children: React.ReactNode; active?: boolean }) {
   return (
-    <button
-      onClick={onClick}
+    <span
+      aria-hidden
       className="grid place-items-center w-7 h-7 rounded-md transition-colors"
       style={{
         background: active ? V[100] : 'transparent',
@@ -186,7 +185,7 @@ function TBtn({
       }}
     >
       {children}
-    </button>
+    </span>
   );
 }
 function TSep() {
@@ -245,18 +244,18 @@ function DocDemo() {
         <TBtn><TableIcon className="w-3.5 h-3.5" /></TBtn>
         <TBtn><ImageIcon className="w-3.5 h-3.5" /></TBtn>
         <TSep />
-        <button
+        <span aria-hidden
           className="ml-1 inline-flex items-center gap-1 h-6 px-2 rounded-md text-[11px] font-semibold border"
           style={{ background: V[600], color: 'white', borderColor: V[700] }}
         >
           <Plus className="w-3 h-3" /> Insert
-        </button>
-        <button
+        </span>
+        <span aria-hidden
           className="ml-auto inline-flex items-center gap-1 h-6 px-2 rounded-md text-[11px] font-semibold"
           style={{ background: V[50], color: V[700], border: `1px solid ${V[200]}` }}
         >
           <Sparkles className="w-3 h-3" /> AI
-        </button>
+        </span>
       </div>
 
       {/* Editor body */}
@@ -353,12 +352,12 @@ function CanvasDemo() {
         <TBtn><StickyNote className="w-3.5 h-3.5" /></TBtn>
         <TBtn><MessageSquare className="w-3.5 h-3.5" /></TBtn>
         <TSep />
-        <button
+        <span aria-hidden
           className="ml-1 inline-flex items-center gap-1 h-6 px-2 rounded-md text-[11px] font-semibold"
           style={{ background: V[600], color: 'white' }}
         >
           <Wand2 className="w-3 h-3" /> AI diagram
-        </button>
+        </span>
         <span
           className="ml-auto inline-flex items-center gap-1 h-6 px-2 rounded-md text-[11px] font-semibold border"
           style={{ background: 'white', color: V[700], borderColor: V[200] }}
@@ -436,7 +435,7 @@ const DECK_SLIDES: RisoSlide[] = [
     subtitle: 'How the platform performed, and what we shipped.', author: 'Quality Engineering · SimplifyQA' },
   { kind: 'bigstat',  kicker: 'Automation coverage', value: '98.4%', label: 'Pass rate',
     caption: '+1.6 points vs Q3' },
-  { kind: 'section',  number: '02', kicker: 'What we shipped', title: 'Checkout regression, automated.' },
+  { kind: 'section',  number: '02', kicker: 'What we shipped', title: 'Zero-touch release gates.' },
   { kind: 'bullets',  kicker: 'Highlights', title: '2,184 tests automated this quarter',
     bullets: ['Web · 812 flows', 'Mobile · 604 flows', 'API · 768 flows'] },
 ];
@@ -470,12 +469,12 @@ function DeckDemo() {
         className="flex items-center gap-2 px-3 py-2 border-b"
         style={{ borderColor: V[100], background: 'white' }}
       >
-        <button
+        <span aria-hidden
           className="inline-flex items-center gap-1 h-6 px-2 rounded-md text-[11px] font-semibold"
           style={{ background: V[600], color: 'white' }}
         >
           <Sparkles className="w-3 h-3" /> New with AI
-        </button>
+        </span>
         <span
           className="inline-flex items-center gap-1 h-6 px-2 rounded-md text-[11px] font-semibold border"
           style={{ background: 'white', color: V[700], borderColor: V[200] }}
@@ -485,12 +484,12 @@ function DeckDemo() {
         <span className="ml-auto text-[10.5px] font-mono" style={{ color: V[700] }}>
           Slide <span className="font-semibold">{slideIdx + 1}</span> / {DECK_SLIDES.length}
         </span>
-        <button
+        <span aria-hidden
           className="inline-flex items-center gap-1 h-6 px-2 rounded-md text-[11px] font-semibold"
           style={{ background: V[900], color: 'white' }}
         >
           <Play className="w-3 h-3 fill-current" /> Present
-        </button>
+        </span>
       </div>
 
       {/* Deck viewport (16:9) */}

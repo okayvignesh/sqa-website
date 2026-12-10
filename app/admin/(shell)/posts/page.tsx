@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 async function listAll() {
   try {
     await connectMongo();
-    const docs = await Post.find({}).sort({ updatedAt: -1 }).lean();
+    const docs = await Post.find({ category: { $ne: 'Newsletter' } }).sort({ updatedAt: -1 }).lean();
     return docs.map((d: any) => ({
       _id: String(d._id),
       slug: d.slug,

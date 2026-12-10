@@ -40,7 +40,6 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   keywords: [
     'test management',
-    'ALM',
     'QA platform',
     'test automation',
     'AI testing',
@@ -122,10 +121,15 @@ const organizationJsonLd = {
     addressCountry: 'IN',
   },
   areaServed: 'Worldwide',
+  // SimplifyQA is a product of this company.
+  parentOrganization: {
+    '@type': 'Organization',
+    name: 'Simplify3x Software Private Limited',
+    url: 'https://simplify3x.com',
+  },
   sameAs: [
     'https://www.linkedin.com/company/simplifyqa',
-    'https://twitter.com/simplifyqa',
-    'https://www.youtube.com/@simplifyqa',
+    'https://www.linkedin.com/company/simplify3x/',
   ],
   contactPoint: [
     {
@@ -158,7 +162,7 @@ const softwareJsonLd = {
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Web',
   url: SITE_URL,
-  publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+  publisher: { '@type': 'Organization', name: 'Simplify3x Software Private Limited', url: 'https://simplify3x.com' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

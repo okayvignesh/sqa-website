@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { connectMongo } from '../../../../../src/lib/mongodb';
 import { User } from '../../../../../src/lib/models/User';
 import { setSessionCookie, signSession, verifyPassword } from '../../../../../src/lib/auth';
+import { allowed, clientKey } from '../../../../../src/lib/enquiries';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -13,6 +14,10 @@ const Body = z.object({
 });
 
 export async function POST(req: Request) {
+  // Ten tries in ten minutes from one address, then wait. Slows down password guessing.
+  if (!allowed(`login:${clientKey(req)}`, 10)) {
+    return NextResponse.json({ error: 'Too many attempts. Try again in a few minutes.' }, { status: 429 });
+  }
   let parsed;
   try {
     parsed = Body.parse(await req.json());

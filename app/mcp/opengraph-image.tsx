@@ -9,9 +9,9 @@ export const alt = 'SimplifyQA MCP: use SimplifyQA from your AI assistant';
 export default function OgImage() {
   return renderOg({
     eyebrow: 'Product · MCP',
-    title: 'Use SimplifyQA from your AI assistant.',
+    title: 'Use SimplifyQA from your AI.',
     subtitle:
-      'Create test cases from user stories, record and run tests on seven technologies, and find out why a run failed. You review every recording before it is saved.',
+      'Connect your AI assistant to SimplifyQA. Create test cases from user stories, record and run tests, and find out why a run failed.',
     path: 'simplifyqa.ai/mcp',
     theme: 'dark',
     darkInk: '#08111F',

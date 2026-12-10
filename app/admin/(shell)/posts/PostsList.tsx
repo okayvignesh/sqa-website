@@ -20,7 +20,13 @@ type Row = {
   updatedAt: string;
 };
 
-export default function PostsList({ initial }: { initial: Row[] }) {
+const WORDS = {
+  post: { title: 'Posts', about: 'Blog posts: drafts and published articles.', one: 'post', newHref: '/admin/posts/new', view: '/blog/' },
+  newsletter: { title: 'Newsletters', about: 'Newsletter issues shown under Newsletters on the website. Anyone with a login here can write and publish one.', one: 'newsletter', newHref: '/admin/posts/new?category=Newsletter', view: '/newsletters/' },
+} as const;
+
+export default function PostsList({ initial, kind = 'post' }: { initial: Row[]; kind?: keyof typeof WORDS }) {
+  const w = WORDS[kind];
   const router = useRouter();
   const [rows, setRows] = useState(initial);
   const [q, setQ] = useState('');
@@ -60,14 +66,14 @@ export default function PostsList({ initial }: { initial: Row[] }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl tracking-tight">Posts</h1>
-          <p className="mt-1 text-[14px] text-ink-500">Manage your blog content, drafts, and published articles.</p>
+          <h1 className="font-display text-3xl tracking-tight">{w.title}</h1>
+          <p className="mt-1 text-[14px] text-ink-500">{w.about}</p>
         </div>
         <Link
-          href="/admin/posts/new"
+          href={w.newHref}
           className="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-ink-900 text-white text-[13px] font-medium hover:bg-ink-800 transition-colors"
         >
-          <Plus className="w-4 h-4" /> New post
+          <Plus className="w-4 h-4" /> New {w.one}
         </Link>
       </div>
 
@@ -104,13 +110,13 @@ export default function PostsList({ initial }: { initial: Row[] }) {
       <div className="rounded-2xl border border-ink-200/70 bg-white overflow-hidden">
         {filtered.length === 0 ? (
           <div className="px-6 py-16 text-center">
-            <h3 className="font-display text-[16px] font-semibold">No posts found</h3>
-            <p className="mt-1 text-[12.5px] text-ink-500">Try a different search or create your first post.</p>
+            <h3 className="font-display text-[16px] font-semibold">Nothing here yet</h3>
+            <p className="mt-1 text-[12.5px] text-ink-500">Try a different search, or write the first {w.one}.</p>
             <Link
-              href="/admin/posts/new"
+              href={w.newHref}
               className="inline-flex mt-4 items-center gap-2 h-10 px-4 rounded-xl bg-ink-900 text-white text-[13px] font-medium hover:bg-ink-800"
             >
-              <Plus className="w-4 h-4" /> New post
+              <Plus className="w-4 h-4" /> New {w.one}
             </Link>
           </div>
         ) : (
@@ -179,7 +185,7 @@ export default function PostsList({ initial }: { initial: Row[] }) {
                             <Edit3 className="w-3.5 h-3.5" /> Edit
                           </Link>
                           <Link
-                            href={`/blog/${r.slug}`}
+                            href={`${w.view}${r.slug}`}
                             target="_blank"
                             className="flex items-center gap-2 px-3 py-2 text-[12.5px] text-ink-700 hover:bg-ink-100"
                             onMouseDown={(e) => e.preventDefault()}
