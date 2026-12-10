@@ -19,11 +19,11 @@ export type Person = { name: string; title: string; photo?: string };
 /** Leadership, with the photos shown on simplify3x.com. */
 export const LEADERS: Person[] = [
   { name: 'Vijay Daniel', title: 'Founder and CEO', photo: '/people/vijay-daniel.jpg' },
-  { name: 'Ravi Reddy', title: 'Chief Strategy Officer', photo: '/people/ravi-reddy.jpg' },
-  { name: 'Shreya Gupta', title: 'Chief Platform Officer', photo: '/people/shreya-gupta.jpg' },
+  { name: 'Ravi Reddy', title: 'Co-Founder & Chief Strategy Officer', photo: '/people/ravi-reddy.jpg' },
+  { name: 'Shreya Gupta', title: 'Co-Founder & Chief Platform Officer', photo: '/people/shreya-gupta.jpg' },
   { name: 'Nagaraj M C', title: 'Chief Quality Officer', photo: '/people/nagaraj-m-c.jpg' },
-  { name: 'Visakh ST', title: 'Co-Founder and CTO', photo: '/people/visakh-st.jpg' },
-  { name: 'Hari Babu Thulluri', title: 'Business Unit Head, Africa, Europe and India', photo: '/people/hari-babu-thulluri.jpg' },
+  { name: 'Visakh ST', title: 'Co-Founder & CTO', photo: '/people/visakh-st.jpg' },
+  { name: 'Hari Babu Thulluri', title: 'Business Unit Head, Africa, Europe & India', photo: '/people/hari-babu-thulluri.jpg' },
 ];
 
 /** The ten years in nine chapters, as told in the ten-year newsletter. */

@@ -80,7 +80,7 @@ export function LiveBackdrop() {
 const REVEAL =
   '.lv-sec-head > *, .lv-card, .lv-plate, .lv-points li, .lv-cta, .lv-orbit, .lv-codebox, .lv-tw, .lv-six > div, ' +
   '.lv-nums li, .lv-journey li, .lv-people li, .lv-facts > div, .lv-band, .lv-issue, .lv-addon, .lv-pkg, ' +
-  '.lv-groups > *, .lv-cap-tabs, .lv-cap-more, .lv-road-col, .lv-vision';
+  '.lv-groups > *, .lv-cap-tabs, .lv-cap-ctl, .lv-cap-more, .lv-road-col, .lv-vision';
 const NEVER = '.lv-hero, .stage, .lv-kit, .lv-wall, .lv-cap-panels, .lv-ask';
 
 function useReveal(root: RefObject<HTMLElement | null>) {

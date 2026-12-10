@@ -85,7 +85,34 @@
 .lv-pill svg{width:16px;height:16px}
 .lv-pill:hover{border-color:var(--ink-300);transform:translateY(-1px)}
 .lv-pill[aria-selected="true"],.lv-pill[aria-pressed="true"]{color:#fff;background:var(--ink-900);border-color:var(--ink-900)}
-.lv-pill.tech[aria-selected="true"]{background:var(--c,var(--ink-900));border-color:var(--c,var(--ink-900))}
+/* the technology dock (every part is named lv-dock-...; a bare word such as "ring" is the styling
+   framework's and brings its own look): eight glossy tiles with the technologies' own pictures. The one whose demo is
+   playing below is lifted, and the ring round it fills as the demo plays (the page sets --p on the dock). */
+.lv-dock{display:flex;align-items:flex-start;gap:clamp(6px,1.5vw,20px);max-width:100%;overflow-x:auto;scrollbar-width:none;padding:12px 6px 4px;margin:0 -6px}
+.lv-dock::-webkit-scrollbar{display:none}
+.lv-dock-b{--t:clamp(50px,5.4vw,66px);flex:none;display:grid;justify-items:center;gap:9px;width:calc(var(--t) + 22px);border:0;background:none;padding:0;cursor:pointer;font:500 13px/1.2 var(--sans);color:var(--ink-500);transition:color .25s}
+.lv-dock-r{position:relative;display:block;width:var(--t);height:var(--t);padding:3px;border-radius:27%;transition:transform .4s var(--spring),background .3s}
+.lv-dock-t{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:25%;
+  background:linear-gradient(160deg,#fff 0%,#F3F4F8 55%,#DCDFE8 100%);
+  box-shadow:0 10px 20px -10px rgba(15,19,34,.45),0 0 0 1px rgba(15,19,34,.06),inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -5px 9px rgba(15,19,34,.08)}
+.lv-dock-t::before{content:'';position:absolute;left:-10%;right:-10%;top:-34%;height:78%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,0))}
+.lv-dock-t img{position:absolute;inset:0;margin:auto;display:block;max-width:none;width:64%;height:64%;object-fit:contain}
+.lv-dock-t[data-k="ios"] img{width:84%;height:84%}
+.lv-dock-t[data-k="mainframe"] img{width:74%;height:74%;border-radius:8%}
+.lv-dock-t[data-k="web"] img,.lv-dock-t[data-k="desktop"] img,.lv-dock-t[data-k="db"] img{width:66%;height:66%}
+.lv-dock-t[data-k="api"] img{width:72%;height:72%}
+.lv-dock-t[data-k="sap"]{background:linear-gradient(160deg,#35C0FF 0%,#1487E0 55%,#0A5FB4 100%)}
+.lv-dock-t[data-k="sap"]::before{background:linear-gradient(rgba(255,255,255,.45),rgba(255,255,255,0))}
+.lv-dock-t[data-k="sap"] b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 calc(var(--t)*.3)/1 var(--display);letter-spacing:-.02em;color:#fff}
+.lv-dock-b:hover{color:var(--ink-900)}
+.lv-dock-b:hover .lv-dock-r{transform:translateY(-3px)}
+.lv-dock-b[aria-selected="true"]{color:var(--ink-900);font-weight:600}
+.lv-dock-b[aria-selected="true"] .lv-dock-r{transform:translateY(-6px) scale(1.07);background:conic-gradient(var(--c,var(--brand-600)) calc(var(--p,0)*1turn),rgba(15,19,34,.1) 0)}
+.lv-dock-l{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.lv-dock-r{transition:none}}
+/* on a phone the dock is wider than the screen: its right edge fades to say there is more, and the
+   room at the end lets the last tile come clear of the fade */
+@media (max-width:700px){.lv-dock{padding-right:58px;-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}}
 .lv-cycle{display:inline-block;color:var(--tech);transition:color .5s}
 .lv-cycle .w{display:inline-block;animation:lvWordIn .5s var(--spring)}
 @keyframes lvWordIn{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}
@@ -357,15 +384,19 @@
 .lv-cap-tab .bar i{display:block;height:100%;width:0;border-radius:3px;background:#fff}
 .lv-cap-tab:hover{color:rgba(255,255,255,.82)}
 .lv-cap-tab[aria-selected="true"]{color:#fff}
-.lv-cap-tab[aria-selected="true"] .bar i,.lv-cap-tab.done .bar i{width:100%}
-.lv-cap-tab.done .bar i{opacity:.5}
-@keyframes lvCapBar{from{width:0}to{width:100%}}
-/* the bar under the chosen tab is the clock: when it is full, the next group shows */
-@media (prefers-reduced-motion:no-preference) and (min-width:901px){
-  .lv-cap.auto .lv-cap-tab[aria-selected="true"] .bar i{animation:lvCapBar 13s linear both}
-  .lv-cap.auto:not(.inview) .lv-cap-tab .bar i,.lv-cap.auto:hover .lv-cap-tab .bar i,.lv-cap.auto:focus-within .lv-cap-tab .bar i{animation-play-state:paused}
-}
-.lv-cap-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+/* the bar under the playing group shows how far its screens have got (Capabilities.tsx sets --p);
+   the groups before it stay filled, fainter */
+.lv-cap-tab[aria-selected="true"] .bar i{width:calc(var(--p,0)*100%)}
+.lv-cap-tab.done .bar i{width:100%;opacity:.5}
+.lv-cap.calm .lv-cap-tab[aria-selected="true"] .bar i{width:100%}
+.lv-cap-tab{cursor:pointer}
+.lv-cap-tab:hover .bar{background:rgba(255,255,255,.3)}
+/* the line under the group names: a Pause button and a word on what is happening */
+.lv-cap-ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin-top:22px;font-size:13px;color:rgba(255,255,255,.56)}
+.lv-cap-pp{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:5px 13px 5px 10px;font:500 13px var(--sans);cursor:pointer;transition:background .2s}
+.lv-cap-pp:hover{background:rgba(255,255,255,.14)}
+.lv-cap-pp svg{width:13px;height:13px}
+.lv-cap-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
 .lv-cap-panels[hidden]{display:none}
 .lv-cap-p{position:relative;isolation:isolate;overflow:hidden;min-width:0;border-radius:26px;padding:30px 20px 20px;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:10px;align-content:start;text-align:center;
   border:1px solid rgba(255,255,255,.12);background:linear-gradient(165deg,var(--c),color-mix(in srgb,var(--c) 52%,#0B0F1C))}
@@ -380,7 +411,7 @@
 @media (max-width:900px){
   .lv-cap-tabs{gap:14px}
   .lv-cap-tab b{font-size:15px}
-  .lv-cap-panels{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:34px -28px 0;padding:4px 28px 16px}
+  .lv-cap-panels{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:26px -28px 0;padding:4px 28px 16px}
   .lv-cap-panels::-webkit-scrollbar{display:none}
   .lv-cap-p{flex:none;width:min(84vw,380px);scroll-snap-align:center}
 }

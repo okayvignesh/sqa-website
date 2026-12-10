@@ -42,16 +42,21 @@ type Props = {
   seconds?: number;
   /** How long it rests on the last frame before the next take, in seconds. */
   rest?: number;
-  /** false: hold still (for a panel that is not showing). Playing starts again from the first take. */
+  /** false: hold still (for a panel that is not showing). When it is switched on again it plays the
+      next take, so a screen with several takes shows a different one on each visit. */
   active?: boolean;
+  /** false: play one take, then wait on its last frame until switched off and on again. */
+  loop?: boolean;
   /** What the picture shows, for people who cannot see it. */
   label: string;
   className?: string;
 };
 
-export default function Mini({ takes, seconds = 8, rest = 1.8, active = true, label, className }: Props) {
+export default function Mini({ takes, seconds = 8, rest = 1.8, active = true, loop = true, label, className }: Props) {
   const el = useRef<HTMLDivElement>(null);
   const on = useRef(active);
+  const round = useRef(loop);
+  round.current = loop;
   const restart = useRef<() => void>(() => {});
 
   useEffect(() => {
@@ -85,6 +90,8 @@ export default function Mini({ takes, seconds = 8, rest = 1.8, active = true, la
     let take = 0;
     let t = 0;
     let resting = 0;
+    let waiting = false; // played once and holding its last frame (loop is off)
+    let fresh = true; // the take on show has not started playing yet
     let visible = false;
     let frozen = false;
     let beat: BeatIndex;
@@ -116,14 +123,21 @@ export default function Mini({ takes, seconds = 8, rest = 1.8, active = true, la
     }
 
     restart.current = () => {
-      take = 0;
+      if (!fresh) take = (take + 1) % takes.length;
+      fresh = true;
       t = 0;
       resting = 0;
-      draw(0, 0);
+      waiting = false;
+      draw(take, 0);
     };
     const player: Player = {
       tick(ms) {
         if (frozen || !visible || !on.current || document.hidden) return;
+        if (waiting) {
+          if (!round.current) return;
+          waiting = false; // looping was switched on while it waited: rest, then go on to the next take
+          resting = rest * 1000;
+        }
         if (resting > 0) {
           resting -= ms;
           if (resting <= 0) {
@@ -133,10 +147,12 @@ export default function Mini({ takes, seconds = 8, rest = 1.8, active = true, la
           }
           return;
         }
+        fresh = false;
         t += ms / 1000;
         if (t >= seconds) {
           applyBeat(beat, 1);
-          resting = rest * 1000;
+          if (round.current) resting = rest * 1000;
+          else waiting = true;
           return;
         }
         applyBeat(beat, t / seconds);
@@ -161,7 +177,7 @@ export default function Mini({ takes, seconds = 8, rest = 1.8, active = true, la
     };
   }, [takes, seconds, rest]);
 
-  // a panel that comes back into use starts its story from the beginning
+  // a panel that comes back into use plays again: the same take if it never started, else the next one
   useEffect(() => {
     const was = on.current;
     on.current = active;

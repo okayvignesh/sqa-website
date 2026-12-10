@@ -78,7 +78,7 @@ off-centre there while looking right on pages without one.
 
 ## Motion
 
-Four things move, and all four stop for people who ask their device for less motion.
+Five things move, and all five stop for people who ask their device for less motion.
 
 - The top of every page arrives in order when the page opens. It is CSS only (see "motion"
   in `live.css`), so it runs before any script.
@@ -89,9 +89,16 @@ Four things move, and all four stop for people who ask their device for less mot
 - The footer's horizon: a run crosses the eight technologies every ten seconds (each lifts
   a little and gets a tick), and the wordmark takes the brand colour near the pointer. It plays only while the footer is on
   the screen.
-- The capability groups move on by themselves until the visitor picks one, and wait while
-  the pointer is over the band. On tablets and phones they do not move on; the three panels
-  become one row that is swiped sideways.
+- The technology dock on the home page: the demo of one technology plays, the ring round its
+  tile fills, then the next technology takes over, round and round. Picking a tile plays that
+  one and the round carries on from there. The stage's own pause button stops it.
+- The capability groups are a showcase that runs by itself, so nobody has to find out that
+  the group names can be clicked. When the screens of one group have played, the next group
+  shows. Picking a group jumps to it and the showcase carries on. It waits while the pointer
+  or the keyboard is on a panel, and the Pause button holds it. A screen with several
+  variants (REST, GraphQL, gRPC; six databases) shows the next one on each turn. On tablets
+  and phones the three panels are one sideways row, and the showcase slides it along one
+  panel at a time.
 
 ## Newsletters
 
@@ -102,6 +109,12 @@ and left out of `/blog`.
   never empty and needs no database.
 - `npm run seed` copies it into the database so it can be edited in the admin editor. From
   then on the database copy is the one shown.
+- When a release changes the shipped issue (as when the colleagues' pieces went from seven
+  to eleven), the database copy does not change by itself. Run `npm run seed -- --update`
+  on that environment: it replaces the issue's text with the shipped copy. Anything changed
+  for that issue in the admin editor is lost, so check there first.
+- The colleagues' pieces and positions are in `VOICES` in `issues.ts`, in the order of the
+  campaign. They are each person's draft until that person approves it.
 - A person's photo beside their words: insert the image and start its description with
   "Photo of". It is shown small and round.
 

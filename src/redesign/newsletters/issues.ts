@@ -20,9 +20,12 @@ const voice = (v: Voice) =>
   `<p><em>${v.title} · ${v.seat}</em></p>` +
   p(...v.text);
 
+/* Eleven colleagues, in the order of the campaign. Positions are as the Product Owner gave them
+   (11 Dec 2026). The words are each person's draft: change a piece here when its owner changes it.
+   A photo is shown only where the company site has one. Titles are HTML: write & as &amp;. */
 const VOICES: Voice[] = [
   {
-    name: 'Shreya Gupta', title: 'Chief Platform Officer, Simplify3x', seat: 'from the product desk', photo: '/people/shreya-gupta.jpg',
+    name: 'Shreya Gupta', title: 'Co-Founder &amp; Chief Platform Officer, Simplify3x', seat: 'from the product desk', photo: '/people/shreya-gupta.jpg',
     text: [
       'Every product starts as one sentence. Ours, in 2016, was: testing should not need so much code.',
       'We drew SimplifyQA for a tester, not a programmer. Then customers kept asking (mobile, API, database, desktop, mainframe, SAP) and we kept drawing. Today it is one platform, from the first story to the final sign-off.',
@@ -31,12 +34,22 @@ const VOICES: Voice[] = [
     ],
   },
   {
-    name: 'Visakh ST', title: 'Co-Founder and CTO, Simplify3x', seat: "from a co-founder's seat", photo: '/people/visakh-st.jpg',
+    name: 'Visakh ST', title: 'Co-Founder &amp; CTO, Simplify3x', seat: "from a co-founder's seat", photo: '/people/visakh-st.jpg',
     text: [
       'A product is a promise. Delivery is keeping it.',
       'In ten years SimplifyQA did not stay in one city: Bengaluru in 2016, Kuala Lumpur in 2017, Orlando in 2020, and banks and insurers across Africa in 2025. More than 70 customers have run their testing on it.',
       "From the delivery side, a product is only finished when the customer's release goes out on time.",
       'Thank you to our customers for the trust, and to every delivery team that earned it.',
+    ],
+  },
+  {
+    name: 'Ravi Reddy', title: 'Co-Founder &amp; Chief Strategy Officer, Simplify3x', seat: 'at the fork in the road', photo: '/people/ravi-reddy.jpg',
+    text: [
+      'From far away, ten years looks like a straight road. It never was.',
+      'The first fork came early: stay a services company, or build our own product. We built. Then the forks kept coming. Write code, or no code. One technology, or eight. Cloud only, or on-premise too. One country, or three continents. Wait on AI, or build with it. Each time we took the harder road.',
+      'On that road we met banks, insurers and healthcare companies. They cannot take shortcuts. Neither did we.',
+      'Ten years of forks have taught me that strategy is mostly the roads you decide not to take. The next fork is already here.',
+      'Thank you to the customers who took the harder road with us, and to the team that never asked for a shortcut.',
     ],
   },
   {
@@ -49,12 +62,41 @@ const VOICES: Voice[] = [
     ],
   },
   {
-    name: 'Hari Babu Thulluri', title: 'Business Unit Head, Africa, Europe and India', seat: 'on release night', photo: '/people/hari-babu-thulluri.jpg',
+    name: 'Hari Babu Thulluri', title: 'Business Unit Head, Africa, Europe &amp; India', seat: 'on release night', photo: '/people/hari-babu-thulluri.jpg',
     text: [
       'I have spent 25 years with banks, insurers and healthcare companies. I know what a failed release costs.',
       'That is why the most important hour is the one before midnight. A failure found then is a fix. A failure found after is an incident.',
       'Ten years of SimplifyQA have taught my teams the same thing: customers do not buy a testing tool. They buy confidence on release day.',
       'Thank you to the customers who trust us with their releases, and to the teams who protect them.',
+    ],
+  },
+  {
+    name: 'Keyur Jani', title: 'Head of Delivery, Simplify3x', seat: 'from the newest floor',
+    text: [
+      'I did not build most of this. It was already standing when I walked in.',
+      "So on day one I took the lift, floor by floor: no-code steps at the bottom, then one engine, eight technologies, cloud and on-premise, AI assistants. Ten years of other people's work.",
+      'An architect checks three things: the foundation, the structure, and whether there is room to grow. All three hold. The top floor is still open, and that one is ours to build.',
+      'You can only build high on what was built right.',
+      'Thank you to everyone who built the floors I stand on.',
+    ],
+  },
+  {
+    name: 'Shubhashini S', title: 'Head of Product Sales and Marketing, Simplify3x', seat: "from the customer's side",
+    text: [
+      'Every customer starts with one question: will my team be able to use this?',
+      'The real answer is never in the manual. It is someone who picks up the call, shows the team how, and is on the line on go-live day.',
+      'Customers forget the feature list. They remember how fast we answered.',
+      'Thank you to every customer who gave us a first chance, and then a second.',
+    ],
+  },
+  {
+    name: 'Akula Suresh', title: 'Delivery &amp; Automation Lead, Simplify3x', seat: 'from day one',
+    text: [
+      'I was here when SimplifyQA was this small: one idea, one customer, and a team that believed.',
+      'A product grows the way a tree does. Every year added a ring: more customers, more test cases, more night runs, more releases, more trust. Not one ring replaced the one before.',
+      'Ten rings later, the first idea is still at the centre: make testing simple.',
+      'Trust grows like a tree, one ring a year. You cannot rush it.',
+      'Thank you to the customers who trusted us when we were small, and to everyone who added a ring.',
     ],
   },
   {
@@ -67,12 +109,13 @@ const VOICES: Voice[] = [
     ],
   },
   {
-    name: 'Shubhashini S', title: 'Head of Product Sales and Marketing, Simplify3x', seat: "from the customer's side",
+    name: 'Malatesha D S', title: 'Delivery &amp; Automation Lead, Simplify3x', seat: 'from the automation line',
     text: [
-      'Every customer starts with one question: will my team be able to use this?',
-      'The real answer is never in the manual. It is someone who picks up the call, shows the team how, and is on the line on go-live day.',
-      'Customers forget the feature list. They remember how fast we answered.',
-      'Thank you to every customer who gave us a first chance, and then a second.',
+      'I do not test software. I build the line that tests it.',
+      'Every new build comes down that line and meets the same checks, every time, day and night. The good ones go through. The bad one never leaves the building.',
+      'One line became many: web, mobile, API. More than 3 million test runs have come down lines like these on SimplifyQA.',
+      'People test what they remember. A line tests everything, every time.',
+      'Thank you to the automation engineers who keep the line running while everyone else sleeps.',
     ],
   },
   {
@@ -142,8 +185,8 @@ const ANNIVERSARY_BODY =
     '<strong>Bring your own tests.</strong> Write Playwright tests in SimplifyQA, or bring the ones you already have, and run them beside your no-code tests.',
     '<strong>Faster, steadier runs.</strong> A rebuilt execution engine, deeper SAP support and closer work with Jira and Azure DevOps.',
   ])}</ul>` +
-  '<h2>Ten years, seen from seven seats</h2>' +
-  p('Seven colleagues look back on the decade, each from their own desk.') +
+  '<h2>Ten years, seen from eleven seats</h2>' +
+  p('Eleven colleagues look back on the decade, each from their own desk.') +
   VOICES.map(voice).join('') +
   '<h2>Thank you</h2>' +
   p(
@@ -162,13 +205,13 @@ export const BUILT_IN_ISSUES: PublicPost[] = [
     category: 'Newsletter',
     author: { name: 'Vijay Daniel', role: 'Founder and CEO, Simplify3x', avatar: '/people/vijay-daniel.jpg' },
     publishedAt: '2026-12-10T00:00:00.000Z',
-    readTime: '9 min read',
+    readTime: '11 min read',
     featuredImage: '',
     tags: ['Anniversary edition', '2016 to 2026'],
     seo: {
       metaTitle: 'SimplifyQA at 10: the anniversary newsletter',
       metaDescription:
-        'The ten-year anniversary newsletter: a letter from the founder, the decade in nine chapters, what ten years taught us, what comes next, and seven colleagues on the decade from their own desks.',
+        'The ten-year anniversary newsletter: a letter from the founder, the decade in nine chapters, what ten years taught us, what comes next, and eleven colleagues on the decade from their own desks.',
       ogImage: '',
     },
   },
