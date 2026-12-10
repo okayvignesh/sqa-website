@@ -1,0 +1,74 @@
+/* footer.css: the ground the footer stands on.
+   Under the links sits a horizon: the top of a very large circle, with the eight technologies standing
+   on its edge and the SimplifyQA wordmark rising behind it. A "run" crosses the horizon from left to
+   right; each technology it passes turns green, and when it has passed them all a light crosses the
+   wordmark. Near the pointer the wordmark takes the brand colour.
+   All of it is decoration (aria-hidden), it stands still for people who ask for less motion, and it
+   plays only while the footer is on the screen (Footer.tsx sets .live). */
+
+.ft{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#fff 44%,#FDF6F6 100%)}
+/* a fine line across the top that fades at both ends, in place of a plain border */
+.ft::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(185,29,45,.3) 28%,rgba(15,19,34,.12) 72%,transparent)}
+
+.ft-horizon{
+  --R:min(120vw,1900px);                 /* radius of the circle */
+  --tile:clamp(30px,3.1vw,46px);         /* a technology tile */
+  --W:min(56vw,800px);                   /* width of the wordmark */
+  --drop:min(3.4vw,49px);                /* how far the circle has fallen away at the wordmark's corners */
+  --top:calc(var(--tile)/2 + 18px);      /* where the top of the circle sits */
+  position:relative;pointer-events:none;margin-top:-6px;
+  /* tall enough for the wordmark, and for the two outermost tiles (the circle has fallen 6.64% of its radius there) */
+  height:max(calc(var(--top) + var(--drop) + 20px + var(--W)*.116),calc(var(--top) + var(--R)*.0664 + var(--tile)/2 + 8px));
+  /* cut at the sides and the bottom only, so the glow above the horizon can fade out upwards */
+  clip-path:inset(-240px 0 0 0);
+}
+@media (max-width:640px){.ft-horizon{--W:78vw;--drop:6.6vw}}
+
+/* the circle: a hairline edge, a soft glow where it meets the sky, dots that fade as it falls away */
+.ft-dome{position:absolute;left:50%;top:var(--top);width:calc(var(--R)*2);height:calc(var(--R)*2);margin-left:calc(var(--R)*-1);border-radius:50%;
+  border:1px solid rgba(15,19,34,.1);background:radial-gradient(34% 9% at 50% 0%,rgba(185,29,45,.1),transparent 72%),#fff;
+  box-shadow:0 -22px 70px -34px rgba(185,29,45,.32)}
+.ft-dome::before{content:'';position:absolute;inset:0;border-radius:50%;background-image:radial-gradient(rgba(15,19,34,.17) 1px,transparent 1.5px);background-size:22px 22px;background-position:50% 0;
+  -webkit-mask-image:radial-gradient(30% 7% at 50% 0%,#000 28%,transparent 100%);mask-image:radial-gradient(30% 7% at 50% 0%,#000 28%,transparent 100%)}
+
+/* everything on the edge is placed by turning it about the circle's centre */
+.ft-arc{position:absolute;left:50%;top:var(--top);width:0;height:0}
+.ft-t{position:absolute;left:0;top:0;width:var(--tile);height:var(--tile);margin:calc(var(--tile)/-2) 0 0 calc(var(--tile)/-2);
+  transform-origin:50% calc(var(--R) + var(--tile)/2);transform:rotate(var(--a))}
+.ft-t i{position:absolute;inset:0;display:grid;place-items:center;border-radius:28%;background:#fff;border:1px solid rgba(15,19,34,.1);
+  box-shadow:0 6px 16px -8px rgba(15,19,34,.28);color:var(--c);transform:rotate(calc(var(--a)*-1))}
+.ft-t svg{display:block;width:52%;height:52%}
+/* the green tick a tile gets when the run has passed it */
+.ft-t i::after{content:'';position:absolute;right:-16%;top:-16%;width:40%;height:40%;border-radius:50%;border:2px solid #fff;transform:scale(0);
+  background:#1AAA55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.8 6.3l2.1 2.1 4.3-4.6'/%3E%3C/svg%3E") center/78% no-repeat}
+
+/* the run: a short red streak with a bright head, travelling along the edge */
+.ft-run{position:absolute;left:0;top:0;width:76px;height:3px;margin:-1.5px 0 0 -38px;border-radius:3px;opacity:0;
+  transform-origin:50% calc(var(--R) + 1.5px);transform:rotate(-27deg);
+  background:linear-gradient(90deg,rgba(185,29,45,0),rgba(185,29,45,.55) 70%,#B91D2D)}
+.ft-run::after{content:'';position:absolute;right:-3px;top:-3px;width:9px;height:9px;border-radius:50%;background:#D43846;box-shadow:0 0 0 4px rgba(212,56,70,.2),0 0 18px 2px rgba(212,56,70,.55)}
+
+/* the wordmark: the real logo used as a stencil over a soft grey, so it reads as part of the ground */
+.ft-word,.ft-glow{position:absolute;left:50%;top:calc(var(--top) + var(--drop) + 20px);width:var(--W);aspect-ratio:129/17;margin-left:calc(var(--W)/-2);
+  -webkit-mask:url(/simplify_logo.svg) center/contain no-repeat;mask:url(/simplify_logo.svg) center/contain no-repeat}
+.ft-word{background:linear-gradient(100deg,transparent 40%,rgba(185,29,45,.55) 50%,transparent 60%) 110% 0/300% 100% no-repeat,linear-gradient(180deg,rgba(15,19,34,.12),rgba(15,19,34,.05))}
+/* the brand colour that follows the pointer (Footer.tsx sets --mx and --my and the class "lit") */
+.ft-glow{opacity:0;transition:opacity .5s;background:radial-gradient(circle 250px at var(--mx,50%) var(--my,50%),#B91D2D 0%,rgba(185,29,45,.62) 38%,rgba(185,29,45,0) 72%)}
+.ft-horizon.lit .ft-glow{opacity:1}
+
+/* one turn takes ten seconds: the run crosses in the first six, the light crosses the wordmark after it */
+@keyframes ftRun{0%{transform:rotate(-27deg);opacity:0}4%{transform:rotate(-27deg);opacity:1}58%{transform:rotate(27deg);opacity:1}61%,100%{transform:rotate(27deg);opacity:0}}
+@keyframes ftTile{
+  0%,100%{border-color:rgba(15,19,34,.1);box-shadow:0 6px 16px -8px rgba(15,19,34,.28),0 0 0 0 rgba(76,165,229,0)}
+  1.5%,3%{border-color:#4CA5E5;box-shadow:0 6px 16px -8px rgba(15,19,34,.28),0 0 0 5px rgba(76,165,229,.22)}
+  6%,54%{border-color:#8ED9A6;box-shadow:0 6px 16px -8px rgba(15,19,34,.28),0 0 0 0 rgba(26,170,85,0)}
+  64%{border-color:rgba(15,19,34,.1)}
+}
+@keyframes ftTick{0%,4%{transform:scale(0)}7%{transform:scale(1.18)}9.5%,54%{transform:scale(1)}62%,100%{transform:scale(0)}}
+@keyframes ftShine{0%,58%{background-position:110% 0,0 0}88%,100%{background-position:-10% 0,0 0}}
+@media (prefers-reduced-motion:no-preference){
+  .ft-horizon.live .ft-run{animation:ftRun 10s linear infinite}
+  .ft-horizon.live .ft-t i{animation:ftTile 10s linear var(--d,0s) infinite}
+  .ft-horizon.live .ft-t i::after{animation:ftTick 10s linear var(--d,0s) infinite}
+  .ft-horizon.live .ft-word{animation:ftShine 10s linear infinite}
+}

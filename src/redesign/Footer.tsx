@@ -2,9 +2,12 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Linkedin } from 'lucide-react';
 import { COMPANY } from './live/company';
+import { ic } from './live/stage/kit';
+import { TECH } from './live/stage/scenes';
+import './footer.css';
 
 type Item = { label: string; to: string; external?: boolean };
 const col = (title: string, items: Item[]) => ({ title, items });
@@ -62,13 +65,79 @@ function useHasBlogPosts() {
   return has;
 }
 
+/* Where each technology stands on the horizon, in degrees from its middle. The run reaches a
+   tile (angle + 27) / 10 seconds after it starts, 0.4 seconds into each turn; see footer.css. */
+const STANDS = [-21, -15, -9, -3, 3, 9, 15, 21];
+
+/** The ground of the footer: a horizon with the eight technologies on it and the wordmark behind. */
+function Horizon() {
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    // the animation plays only while the footer is on the screen
+    const io = new IntersectionObserver((entries) => el.classList.toggle('live', entries[0].isIntersecting), {
+      threshold: 0.05,
+    });
+    io.observe(el);
+
+    // near the pointer the wordmark takes the brand colour
+    const glow = el.querySelector<HTMLElement>('.ft-glow');
+    const footer = el.closest('footer');
+    if (!glow || !footer || !window.matchMedia('(hover: hover)').matches) return () => io.disconnect();
+    let frame = 0;
+    let at = { x: 0, y: 0 };
+    const paint = () => {
+      frame = 0;
+      glow.style.setProperty('--mx', `${at.x.toFixed(0)}px`);
+      glow.style.setProperty('--my', `${at.y.toFixed(0)}px`);
+    };
+    const move = (e: PointerEvent) => {
+      const r = glow.getBoundingClientRect();
+      at = { x: e.clientX - r.left, y: e.clientY - r.top };
+      el.classList.add('lit');
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+    const leave = () => el.classList.remove('lit');
+    footer.addEventListener('pointermove', move, { passive: true });
+    footer.addEventListener('pointerleave', leave);
+    return () => {
+      io.disconnect();
+      footer.removeEventListener('pointermove', move);
+      footer.removeEventListener('pointerleave', leave);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <div ref={root} className="ft-horizon" aria-hidden>
+      <div className="ft-dome" />
+      <div className="ft-arc">
+        {Object.keys(TECH).map((key, n) => (
+          <span
+            key={key}
+            className="ft-t"
+            style={{ '--a': `${STANDS[n]}deg`, '--d': `${(0.4 + (STANDS[n] + 27) / 10).toFixed(1)}s`, '--c': TECH[key][1] } as CSSProperties}
+          >
+            <i dangerouslySetInnerHTML={{ __html: ic(key) }} />
+          </span>
+        ))}
+        <span className="ft-run" />
+      </div>
+      <div className="ft-word" />
+      <div className="ft-glow" />
+    </div>
+  );
+}
+
 export default function FooterV2() {
   const hasBlog = useHasBlogPosts();
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-white border-t border-ink-900/[0.06] overflow-hidden">
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 pt-14 pb-12">
+    <footer className="ft">
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 pt-14 pb-10">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1.4fr_repeat(4,1fr)] gap-10">
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <Link href="/" className="inline-flex items-center" aria-label="SimplifyQA home">
@@ -123,6 +192,8 @@ export default function FooterV2() {
           })}
         </div>
       </div>
+
+      <Horizon />
 
       {/* The company behind the product */}
       <CompanyBar year={year} />

@@ -36,6 +36,7 @@ Nothing else runs. There is no separate back-end service and no content system t
 | A capability panel: its small screen | A developer | `src/redesign/live/minis.ts` |
 | What is coming, and the vision | A developer, after the Product Owner agrees the wording | `ROADMAP` and `VISION` in `src/redesign/live/data.ts` |
 | Navigation and footer links | A developer | `src/redesign/Navbar.tsx`, `src/redesign/Footer.tsx` |
+| The footer's ground (the horizon, the technology tiles, the wordmark) | A developer | `Horizon` in `src/redesign/Footer.tsx`, styled in `src/redesign/footer.css` |
 | Who receives enquiries | A developer, or DevOps | the four people in `DEFAULT_NOTIFY_TO` (`src/lib/mailer.ts`); `ENQUIRY_NOTIFY_TO` replaces the list without a code change |
 | The calendar, mail settings | DevOps | environment settings, listed in `.env.local.example` |
 | A new admin login | A developer or DevOps | `ADMIN_EMAIL=… ADMIN_PASSWORD=… npm run seed:admin` |
@@ -61,7 +62,7 @@ Content written in the admin area goes live at once, with no deployment. Everyth
 
 ## Motion
 
-Three things move, and all three stop for people who ask their device for less motion.
+Four things move, and all four stop for people who ask their device for less motion.
 
 - The top of every page arrives in order when the page opens. It is CSS only (see "motion"
   in `live.css`), so it runs before any script.
@@ -69,6 +70,9 @@ Three things move, and all three stop for people who ask their device for less m
   does this. It holds back only what is below the screen when the page opens, so nothing
   stays hidden if the script does not run. To include a new kind of part, add its class to
   `REVEAL` there.
+- The footer's horizon: a run crosses the eight technologies every ten seconds, and the
+  wordmark takes the brand colour near the pointer. It plays only while the footer is on
+  the screen.
 - The capability groups move on by themselves until the visitor picks one, and wait while
   the pointer is over the band. On tablets and phones they do not move on; the three panels
   become one row that is swiped sideways.
