@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Linkedin, Youtube, Twitter, ArrowUpRight, Sparkles } from 'lucide-react';
 import { BookDemoButton } from './CalendlyModal';
 
@@ -12,6 +13,7 @@ const col = (title: string, items: { label: string; to: string; external?: boole
 // pages that are not in the top navigation.
 const columns = [
   col('Platform', [
+    { label: 'Platform overview',     to: '/platform' },
     { label: 'Test Management',       to: '/platform/test-management' },
     { label: 'Test Automation',       to: '/platform/test-automation' },
     { label: 'AI Test Assistant',     to: '/platform/ai-test-assistant' },
@@ -21,7 +23,8 @@ const columns = [
   ]),
   col('Products', [
     { label: 'Scroll',         to: '/scroll' },
-    { label: 'SimplifyQA MCP', to: '/agent' },
+    { label: 'SimplifyQA MCP', to: '/mcp' },
+    { label: 'Demos',          to: '/demos' },
     { label: 'Integrations',   to: '/integrations' },
     { label: 'Pricing',        to: '/pricing' },
   ]),
@@ -36,7 +39,7 @@ const columns = [
     { label: 'Blog',         to: '/blog' },
     { label: 'Resource Hub', to: '/resources' },
     { label: 'Case Studies', to: '/customer-success' },
-    { label: 'Docs',         to: 'https://docs.simplifyqa.app/docs', external: true },
+    { label: 'Docs',         to: 'https://docs.simplifyqa.ai', external: true },
   ]),
   col('Company', [
     { label: 'About',     to: '/about' },
@@ -56,14 +59,20 @@ const socials = [
   { label: 'SimplifyQA on X',        href: 'https://twitter.com/simplifyqa',             Icon: Twitter },
 ];
 
+// These pages end with their own closing call, so the footer's call is left out on them.
+const OWN_CLOSING_CALL = ['/', '/platform', '/mcp', '/demos', '/pricing'];
+
 export default function FooterV2() {
+  const pathname = usePathname() ?? '/';
+  const showCall = !OWN_CLOSING_CALL.includes(pathname);
   return (
     <footer className="relative bg-white border-t border-ink-900/[0.06] overflow-hidden">
       {/* Soft brand glow */}
       <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[400px] bg-brand-soft" />
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 pt-20 pb-10">
+      <div className={`relative mx-auto max-w-7xl px-5 sm:px-8 pb-10 ${showCall ? 'pt-20' : 'pt-2'}`}>
         {/* Top CTA */}
+        {showCall && (
         <div className="rounded-3xl p-8 sm:p-12 glass-card overflow-hidden relative">
           <div aria-hidden className="absolute -inset-1 bg-mesh opacity-90 -z-10" />
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
@@ -82,6 +91,7 @@ export default function FooterV2() {
             </div>
           </div>
         </div>
+        )}
 
         {/* Link grid */}
         <div className="mt-16 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-10">
@@ -98,7 +108,7 @@ export default function FooterV2() {
               />
             </Link>
             <p className="mt-3 text-[13.5px] text-ink-500 leading-relaxed max-w-[260px]">
-              The intelligent ALM and test management platform for modern QA teams.
+              Plan, build, test and ship in one workspace.
             </p>
             <div className="mt-5 flex items-center gap-2">
               {socials.map(({ label, href, Icon }) => (

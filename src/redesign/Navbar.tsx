@@ -7,6 +7,8 @@ import { ArrowRight, Menu, X } from 'lucide-react';
 import { cn } from '../design';
 import { useBookDemo } from './CalendlyModal';
 
+const DOCS_URL = 'https://docs.simplifyqa.ai';
+
 type Theme = 'light' | 'dark' | 'scroll';
 
 export default function NavbarV2({ theme = 'light' }: { theme?: Theme }) {
@@ -98,15 +100,20 @@ export default function NavbarV2({ theme = 'light' }: { theme?: Theme }) {
           {/* Desktop nav */}
           <ul className="hidden lg:flex items-center gap-1">
             {[
+              ['Platform', '/platform'],
+              ['SimplifyQA MCP', '/mcp'],
+              ['Demos', '/demos'],
               ['Integrations', '/integrations'],
               ['Pricing', '/pricing'],
               ['Customers', '/customer-success'],
+              ['Docs', DOCS_URL],
             ].map(([label, to]) => (
               <li key={label}>
                 <Link
                   href={to}
+                  {...(to.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   className={cn(
-                    'inline-flex items-center h-9 px-4 text-sm font-medium rounded-full transition-colors',
+                    'inline-flex items-center h-9 px-3 xl:px-4 text-sm font-medium rounded-full transition-colors whitespace-nowrap',
                     p.link,
                   )}
                 >
@@ -163,13 +170,18 @@ export default function NavbarV2({ theme = 'light' }: { theme?: Theme }) {
           >
             <div className={cn('rounded-3xl p-3', p.mobilePanel)}>
               {[
+                ['Platform', '/platform'],
+                ['SimplifyQA MCP', '/mcp'],
+                ['Demos', '/demos'],
                 ['Integrations', '/integrations'],
                 ['Pricing', '/pricing'],
                 ['Customers', '/customer-success'],
+                ['Docs', DOCS_URL],
               ].map(([label, to]) => (
                 <Link
                   key={label}
                   href={to}
+                  {...(to.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   onClick={() => setMobile(false)}
                   className={cn('block px-4 py-3 rounded-2xl text-[15px] font-medium', p.mobileLink)}
                 >

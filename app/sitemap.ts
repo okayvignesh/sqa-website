@@ -9,7 +9,9 @@ const STATIC_ROUTES: Array<{
 }> = [
   { path: '/', changeFrequency: 'weekly', priority: 1.0 },
   { path: '/scroll', changeFrequency: 'weekly', priority: 0.9 },
-  { path: '/agent',  changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/mcp', changeFrequency: 'weekly', priority: 0.9 },
+  { path: '/platform', changeFrequency: 'monthly', priority: 0.9 },
+  { path: '/demos', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/about', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/careers', changeFrequency: 'weekly', priority: 0.6 },
   { path: '/contact', changeFrequency: 'monthly', priority: 0.6 },

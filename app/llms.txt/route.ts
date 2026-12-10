@@ -11,6 +11,7 @@ ${SITE_NAME} is an enterprise ALM and test management platform that unifies test
 
 ## Platform
 
+- [Platform overview](${SITE_URL}/platform): Seven areas on one page, each with a live demo: project management, test management, test automation, AI test assistant, defects, release orchestration and reports.
 - [Test Management](${SITE_URL}/platform/test-management): Plan, design, and trace tests. Requirements, suites, cycles, and traceability linked to tickets and code.
 - [Test Automation](${SITE_URL}/platform/test-automation): Low-code automation across web, mobile, API, desktop, SAP, Salesforce, Siebel, and mainframe. Parallel grids with self-healing locators.
 - [AI Test Assistant, Story Studio](${SITE_URL}/platform/ai-test-assistant): Generate, repair, and explain tests in plain English. Quality-tuned model that turns user stories into executable suites.
@@ -21,7 +22,8 @@ ${SITE_NAME} is an enterprise ALM and test management platform that unifies test
 ## Products
 
 - [Scroll](${SITE_URL}/scroll): AI-native documentation platform. Real-time collaborative wiki with live co-editing, document version history, wiki-linked pages, semantic search, grounded Q&A, AI writing and diagram generation, and live test case/execution/traceability blocks for SimplifyQA teams.
-- [SimplifyQA MCP](${SITE_URL}/agent): MCP server that plugs into Claude, ChatGPT, Cursor, Windsurf, and any AI client. Perform every SimplifyQA action, record test cases with AI, and execute them across web, mobile, API, desktop, DB, mainframe, and hybrid flows.
+- [SimplifyQA MCP](${SITE_URL}/mcp): Connects AI assistants (Claude, Cursor, VS Code with Copilot, Windsurf, Codex, Devin) to SimplifyQA. Create test cases from user stories, record and run tests on seven technologies, write custom methods while recording, and find out why a run failed. Nothing is saved until you click Save Testcase.
+- [Demos](${SITE_URL}/demos): Twenty-one demos drawn live in the page: AI recording, no-code automation, schedules, self-healing, e-signature and reports.
 
 ## Solutions
 
