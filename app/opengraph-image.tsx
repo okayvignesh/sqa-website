@@ -14,7 +14,7 @@ export default function OgImage() {
     eyebrow: 'SimplifyQA',
     title: 'From idea to production.',
     subtitle:
-      'Project management, test management and no-code test automation in one workspace. A Simplify3x product.',
+      'Project management, test management and no-code test automation in one workspace.',
     path: 'simplifyqa.ai',
     signature: <SigAbout />,
   });

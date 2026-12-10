@@ -165,7 +165,7 @@ export async function acknowledge(e: Saved): Promise<{ sent: boolean; error?: st
       'You can reply to this email if you want to add anything.',
       '',
       'The SimplifyQA team',
-      'SimplifyQA is a product of Simplify3x Software Private Limited',
+      'Simplify3x Software Private Limited',
       SITE_URL,
     ].join('\n'),
   });

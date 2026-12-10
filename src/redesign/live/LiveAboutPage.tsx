@@ -23,8 +23,8 @@ export default function LiveAboutPage() {
             <span className="gradient-text">testing simple.</span>
           </h1>
           <p className="lv-lede">
-            SimplifyQA is a product of {COMPANY.name}. It began in Bengaluru in 2016 with one customer and one idea:
-            any tester should be able to plan, automate, run and prove their testing without writing code.
+            SimplifyQA began in Bengaluru in 2016 with one customer and one idea: any tester should be able to plan,
+            automate, run and prove their testing without writing code.
           </p>
           <ul className="lv-nums" aria-label="SimplifyQA in numbers">
             {ABOUT_NUMBERS.map(([figure, label]) => (

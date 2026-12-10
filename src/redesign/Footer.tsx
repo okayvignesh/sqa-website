@@ -130,7 +130,7 @@ export default function FooterV2() {
   );
 }
 
-/** The dark strip that closes every page: the Simplify3x logo and the rights line. */
+/** The dark strip that closes every page: the Simplify3x logo and the rights line, nothing else. */
 export function CompanyBar({ year = new Date().getFullYear() }: { year?: number }) {
   return (
     <div className="bg-ink-900 text-white">
@@ -139,14 +139,11 @@ export function CompanyBar({ year = new Date().getFullYear() }: { year?: number 
           href={COMPANY.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-3.5"
-          aria-label={`${COMPANY.name}, the company behind SimplifyQA`}
+          className="inline-flex items-center"
+          aria-label={COMPANY.name}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={COMPANY.logoOnDark} alt={COMPANY.name} width={267} height={45} className="h-[22px] w-auto" />
-          <span className="text-[12.5px] text-white/70 border-l border-white/20 pl-3.5">
-            SimplifyQA is a product of {COMPANY.name}
-          </span>
         </a>
         <p className="text-[12.5px] text-white/60">
           © {year} {COMPANY.legalName}. All rights reserved.

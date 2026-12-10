@@ -28,10 +28,10 @@ const configs: Record<LegalConfig['kind'], LegalConfig> = {
     eyebrow: 'Privacy',
     title: 'Privacy notice',
     subtitle:
-      `How ${COMPANY}, the company behind SimplifyQA, collects, uses and protects information you share with us, and the choices you have.`,
+      'How we collect, use and protect information you share with us, and the choices you have.',
     icon: <FileText className="w-3.5 h-3.5" />,
     sections: [
-      { heading: 'Who we are',              body: `SimplifyQA is a product of ${COMPANY}. "We" on this page means that company.` },
+      { heading: 'Who we are',              body: `This website and SimplifyQA are operated by ${COMPANY}. "We" on this page means that company.` },
       { heading: 'What this website collects', body: 'When you send the enquiry or contact form: your name, email address, company, phone number if you give one, your message and the time zone of your browser, which sends your enquiry to the right regional team. We use them only to answer your enquiry. The site also uses analytics to count visits and see which pages are read.' },
       { heading: 'What the product collects', body: 'Account and contact details you provide, product usage data and support communications. We do not sell personal data.' },
       { heading: 'How we use it',           body: 'To operate and improve the service, send service-related communications, provide support, and comply with legal obligations.' },
@@ -98,7 +98,7 @@ export default function LegalPage({ kind }: { kind: LegalConfig['kind'] }) {
 
             <div className="mt-16 pt-6 border-t border-ink-900/[0.06] flex items-center justify-between text-[13px] text-ink-400">
               <span>Questions? <Link href="/contact" className="text-brand-700 font-medium">Contact us</Link>.</span>
-              <span>SimplifyQA · a product of {COMPANY}</span>
+              <span>{COMPANY}</span>
             </div>
           </Container>
         </article>

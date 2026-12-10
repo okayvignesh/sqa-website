@@ -9,7 +9,7 @@ export function GET() {
 
 > ${SITE_DESCRIPTION}
 
-${SITE_NAME} is one workspace for project management, test management, no-code test automation, defects, execution and reports. It automates eight technologies: Web, Android, iOS, Desktop, Mainframe, SAP, API and Database. ${SITE_NAME} is a product of Simplify3x Software Private Limited.
+${SITE_NAME} is one workspace for project management, test management, no-code test automation, defects, execution and reports. It automates eight technologies: Web, Android, iOS, Desktop, Mainframe, SAP, API and Database.
 
 ## Product
 
