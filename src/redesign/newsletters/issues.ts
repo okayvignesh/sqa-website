@@ -20,8 +20,8 @@ const voice = (v: Voice) =>
   `<p><em>${v.title} · ${v.seat}</em></p>` +
   p(...v.text);
 
-/* Eleven colleagues, in the order of the campaign. Positions are as the Product Owner gave them
-   (11 Dec 2026). The words are each person's draft: change a piece here when its owner changes it.
+/* Twelve colleagues, in the order of the campaign. Positions and words follow the campaign's review
+   folder ("SimplifyQA 10 Years - Simple", 11 Dec 2026): one "LinkedIn post text" per person. The words are each person's draft: change a piece here when its owner changes it.
    A photo is shown only where the company site has one. Titles are HTML: write & as &amp;. */
 const VOICES: Voice[] = [
   {
@@ -73,11 +73,20 @@ const VOICES: Voice[] = [
   {
     name: 'Keyur Jani', title: 'Head of Delivery, Simplify3x', seat: 'from the newest floor',
     text: [
-      'I did not build most of this. It was already standing when I walked in.',
-      "So on day one I took the lift, floor by floor: no-code steps at the bottom, then one engine, eight technologies, cloud and on-premise, AI assistants. Ten years of other people's work.",
+      'I did not lay the foundation. It was already standing when I walked in.',
+      'So on day one I took the lift, floor by floor: no-code steps at the bottom, then one engine, eight technologies, cloud and on-premise, AI assistants. Built by many hands before mine.',
       'An architect checks three things: the foundation, the structure, and whether there is room to grow. All three hold. The top floor is still open, and that one is ours to build.',
       'You can only build high on what was built right.',
       'Thank you to everyone who built the floors I stand on.',
+    ],
+  },
+  {
+    name: 'Juny M Joseph', title: 'Delivery Head, Africa, Europe &amp; India', seat: 'from the daily stand-up',
+    text: [
+      'My whole job fits in one question: are we on track?',
+      'I ask it every morning, with teams in Africa, in Europe and in India. Most days the answer is yes. Some days it is "blocked". Those are the days that matter. A blocker raised at stand-up costs a day. A blocker nobody mentions costs the release.',
+      'Delivering SimplifyQA projects has taught me this: no project slips on the last day. It slips on the day nobody asks.',
+      'Thank you to every team that answered honestly at stand-up, and to the customers who planned with us.',
     ],
   },
   {
@@ -119,9 +128,9 @@ const VOICES: Voice[] = [
     ],
   },
   {
-    name: 'Naveen Kumar R S', title: 'Product Owner, SimplifyQA', seat: 'from the backlog',
+    name: 'Naveen Kumar R S', title: 'Engineering Head and Product Owner, SimplifyQA', seat: 'from the backlog',
     text: [
-      'I started in the code: 2,900 commits and merges on the new platform. Today I own the backlog.',
+      'I started in the code: more than 12,000 commits and merges across SimplifyQA since 2018. Today I lead engineering and own the backlog.',
       'The job changed from how to why. "Record a test from a prompt" is the how. "So a tester starts in minutes, not days" is the why.',
       'One question never changed: what makes testing simpler?',
       'Thank you to the developers and testers of SimplifyQA. You are the product.',
@@ -185,8 +194,8 @@ const ANNIVERSARY_BODY =
     '<strong>Bring your own tests.</strong> Write Playwright tests in SimplifyQA, or bring the ones you already have, and run them beside your no-code tests.',
     '<strong>Faster, steadier runs.</strong> A rebuilt execution engine, deeper SAP support and closer work with Jira and Azure DevOps.',
   ])}</ul>` +
-  '<h2>Ten years, seen from eleven seats</h2>' +
-  p('Eleven colleagues look back on the decade, each from their own desk.') +
+  '<h2>Ten years, seen from twelve seats</h2>' +
+  p('Twelve colleagues look back on the decade, each from their own desk.') +
   VOICES.map(voice).join('') +
   '<h2>Thank you</h2>' +
   p(
@@ -205,13 +214,13 @@ export const BUILT_IN_ISSUES: PublicPost[] = [
     category: 'Newsletter',
     author: { name: 'Vijay Daniel', role: 'Founder and CEO, Simplify3x', avatar: '/people/vijay-daniel.jpg' },
     publishedAt: '2026-12-10T00:00:00.000Z',
-    readTime: '11 min read',
+    readTime: '10 min read',
     featuredImage: '',
     tags: ['Anniversary edition', '2016 to 2026'],
     seo: {
       metaTitle: 'SimplifyQA at 10: the anniversary newsletter',
       metaDescription:
-        'The ten-year anniversary newsletter: a letter from the founder, the decade in nine chapters, what ten years taught us, what comes next, and eleven colleagues on the decade from their own desks.',
+        'The ten-year anniversary newsletter: a letter from the founder, the decade in nine chapters, what ten years taught us, what comes next, and twelve colleagues on the decade from their own desks.',
       ogImage: '',
     },
   },

@@ -98,7 +98,7 @@ One package was added: `nodemailer` (with its types), for the emails.
 ## After deploying
 
 If the database already holds a copy of the ten-year newsletter, run `npm run seed -- --update`
-once, so the eleven colleagues' pieces replace the earlier seven.
+once, so the twelve colleagues' pieces replace the earlier ones.
 
 1. Create an admin login: `ADMIN_EMAIL=… ADMIN_PASSWORD=… npm run seed:admin`.
 2. Run `npm run seed` once, so the ten-year newsletter can be edited in the admin area.

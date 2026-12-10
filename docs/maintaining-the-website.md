@@ -110,7 +110,7 @@ and left out of `/blog`.
 - `npm run seed` copies it into the database so it can be edited in the admin editor. From
   then on the database copy is the one shown.
 - When a release changes the shipped issue (as when the colleagues' pieces went from seven
-  to eleven), the database copy does not change by itself. Run `npm run seed -- --update`
+  to twelve), the database copy does not change by itself. Run `npm run seed -- --update`
   on that environment: it replaces the issue's text with the shipped copy. Anything changed
   for that issue in the admin editor is lost, so check there first.
 - The colleagues' pieces and positions are in `VOICES` in `issues.ts`, in the order of the
