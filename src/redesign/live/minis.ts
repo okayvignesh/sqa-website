@@ -196,7 +196,7 @@ const FLOW = [
   win(
     'Workflow Builder',
     'Month-end transfer check',
-    `<div class="wf">` +
+    `<div class="mn-flow">` +
       `<svg class="wf-e" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">` +
       `<path d="M44 14H56"${adds([0.2, 'on'])}/><path d="M76 24V40"${adds([0.38, 'on'])}/><path d="M56 48H24V62"${adds([0.52, 'on'])}/></svg>` +
       node('a', 'web', 'Login', 'Web', 0.06, 0.2) +

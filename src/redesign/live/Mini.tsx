@@ -58,9 +58,29 @@ export default function Mini({ takes, seconds = 8, rest = 1.8, active = true, la
     const root = el.current;
     if (!root || !takes.length) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const fit = () => root.style.setProperty('--s', Math.min(1, root.clientWidth / DESIGN_WIDTH).toFixed(4));
+    let fitted = -1;
+    const fit = () => {
+      const width = root.clientWidth;
+      if (width === fitted) return;
+      fitted = width;
+      root.style.setProperty('--s', Math.min(1, width / DESIGN_WIDTH).toFixed(4));
+    };
     fit();
-    const sized = typeof ResizeObserver === 'function' ? new ResizeObserver(fit) : null;
+    // The scale changes this element's own height, so it is applied on the next frame, not inside the
+    // observer: changing a watched element's size from within its observer makes browsers report a
+    // "ResizeObserver loop" error.
+    let fitFrame = 0;
+    const sized =
+      typeof ResizeObserver === 'function'
+        ? new ResizeObserver(() => {
+            if (!fitFrame) {
+              fitFrame = requestAnimationFrame(() => {
+                fitFrame = 0;
+                fit();
+              });
+            }
+          })
+        : null;
     sized?.observe(root);
     let take = 0;
     let t = 0;
@@ -90,6 +110,7 @@ export default function Mini({ takes, seconds = 8, rest = 1.8, active = true, la
     if (reduced) {
       return () => {
         sized?.disconnect();
+        if (fitFrame) cancelAnimationFrame(fitFrame);
         root.innerHTML = '';
       };
     }
@@ -134,6 +155,7 @@ export default function Mini({ takes, seconds = 8, rest = 1.8, active = true, la
       players.delete(player);
       io.disconnect();
       sized?.disconnect();
+      if (fitFrame) cancelAnimationFrame(fitFrame);
       restart.current = () => {};
       root.innerHTML = '';
     };

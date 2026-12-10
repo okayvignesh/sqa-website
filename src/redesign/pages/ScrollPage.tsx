@@ -214,7 +214,9 @@ export default function ScrollPage() {
       />
 
       {/* ============ HERO ============ */}
-      <section className="relative pt-16 sm:pt-20 pb-16 sm:pb-20">
+      {/* overflow-x-clip: the soft glow behind the demo reaches past the page padding, and on a phone in
+          Safari that let the whole page slide sideways */}
+      <section className="relative pt-16 sm:pt-20 pb-16 sm:pb-20 overflow-x-clip">
         <Container size="wide">
           <div className="grid lg:grid-cols-[1.15fr_1fr] gap-12 lg:gap-16 items-start">
             <div>

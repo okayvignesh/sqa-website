@@ -110,6 +110,9 @@ One package was added: `nodemailer` (with its types), for the emails.
 - Every chapter of all 29 scenes at 1440 and 390 pixels wide.
 - Every control on the new pages, at 1440 and 390 pixels wide.
 - Every take of the nine capability screens and the desktop app preview held on its last frame at 1440, 1024, 820, 390 and 360 pixels wide: nothing cut off, no script errors, nothing wider than the screen.
+- The footer on pages with a demo scene and without one, at seven widths: every picture in the middle of its tile, every logo file served, nothing over a link.
+- Every public page in Safari's engine as well as Chrome, at 390, 820 and 1440 pixels wide: no script errors, and no page wider than the screen even after its moving parts have turned. (Safari counts a turning part toward the page width; Chrome does not.)
+- A search for style names used both by the demo scenes and by the pages around them.
 - Every public page scrolled slowly from top to bottom at 1440, 820 and 390 pixels wide: the top of the page is fully shown after its entrance, and nothing is left hidden by the reveal-on-scroll.
 - The enquiry flow end to end against a local database: company and individual enquiries, validation, booked slot, the failure path, the contact form, the admin list, updates and CSV.
 - Delivery in every mode, against a local mail catcher and channel catcher: email only, channel only in three formats, acknowledgement on and off, mail server down, nothing configured.

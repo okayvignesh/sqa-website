@@ -113,9 +113,10 @@ function Horizon() {
     <div ref={root} className="ft-horizon" aria-hidden>
       <div className="ft-dome" />
       <div className="ft-arc">
-        {/* Each tile carries the technology's own logo from /public/stage/tech. There is no SAP logo
+        {/* Each tile carries the technology's own picture from /public/stage/tech. There is no SAP logo
             file on the site, so SAP is a drawn tile; put sap.svg in that folder and treat it like the rest
-            to replace it. */}
+            to replace it. The technology is named in data-k, never in a class: the scene styles own the
+            class names .web, .sap and .api, and a tile that carried them would take their layout. */}
         {Object.keys(TECH).map((key, n) => (
           <span
             key={key}
@@ -123,7 +124,7 @@ function Horizon() {
             style={{ '--a': `${STANDS[n]}deg`, '--d': `${(0.4 + (STANDS[n] + 27) / 10).toFixed(1)}s` } as CSSProperties}
           >
             <span className="ft-u">
-              <i className={key}>
+              <i data-k={key}>
                 {key === 'sap' ? (
                   <b>SAP</b>
                 ) : (
@@ -148,7 +149,7 @@ export default function FooterV2() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="ft">
+    <footer className="site-foot">
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8 pt-14 pb-10">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1.4fr_repeat(4,1fr)] gap-10">
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">

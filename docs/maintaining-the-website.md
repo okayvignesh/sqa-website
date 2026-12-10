@@ -37,7 +37,7 @@ Nothing else runs. There is no separate back-end service and no content system t
 | What is coming, and the vision | A developer, after the Product Owner agrees the wording | `ROADMAP` and `VISION` in `src/redesign/live/data.ts` |
 | Navigation and footer links | A developer | `src/redesign/Navbar.tsx`, `src/redesign/Footer.tsx` |
 | The footer's ground (the horizon, the technology tiles, the wordmark) | A developer | `Horizon` in `src/redesign/Footer.tsx`, styled in `src/redesign/footer.css` |
-| A technology logo on the footer | A developer | one file per technology in `public/stage/tech/` (`web.svg`, `android.svg`, ...). SAP is a drawn tile until a `sap.svg` is supplied |
+| A technology picture on the footer | A developer | one file per technology in `public/stage/tech/` (`web.svg`, `android.svg`, ...). Web is the site's own globe, not one browser's logo. SAP is a drawn tile until a `sap.svg` is supplied |
 | Who receives enquiries | A developer, or DevOps | the four people in `DEFAULT_NOTIFY_TO` (`src/lib/mailer.ts`); `ENQUIRY_NOTIFY_TO` replaces the list without a code change |
 | The calendar, mail settings | DevOps | environment settings, listed in `.env.local.example` |
 | A new admin login | A developer or DevOps | `ADMIN_EMAIL=… ADMIN_PASSWORD=… npm run seed:admin` |
@@ -61,6 +61,21 @@ Content written in the admin area goes live at once, with no deployment. Everyth
 - "What is coming" carries no dates and says so on the page. An item moves to "Shipped"
   only when it is released.
 
+## Style names
+
+Every style sheet on a page shares one set of names, so a name means the same thing everywhere.
+
+- The demo scenes own short names for the screens they draw: `.web`, `.sap`, `.api`, `.wf`,
+  `.ft`, `.db-res` and about 170 more (`src/redesign/live/stage/stage.css`).
+- Page furniture starts with `lv-`. The small looping screens start with `mn-` and sit under
+  `.lv-mini`. The footer is `.site-foot`, and everything on its horizon starts with `ft-`.
+- Never give a page element a bare word as its class, least of all a technology's name. Say
+  which technology it is in a data attribute (the footer tiles use `data-k="web"`).
+
+This is not a matter of taste. Footer tiles classed `web`, `sap` and `api` once took the
+layout of the scene screens with the same names, on every page that had a scene, and sat
+off-centre there while looking right on pages without one.
+
 ## Motion
 
 Four things move, and all four stop for people who ask their device for less motion.
@@ -71,8 +86,8 @@ Four things move, and all four stop for people who ask their device for less mot
   does this. It holds back only what is below the screen when the page opens, so nothing
   stays hidden if the script does not run. To include a new kind of part, add its class to
   `REVEAL` there.
-- The footer's horizon: a run crosses the eight technologies every ten seconds, and the
-  wordmark takes the brand colour near the pointer. It plays only while the footer is on
+- The footer's horizon: a run crosses the eight technologies every ten seconds (each lifts
+  a little and gets a tick), and the wordmark takes the brand colour near the pointer. It plays only while the footer is on
   the screen.
 - The capability groups move on by themselves until the visitor picks one, and wait while
   the pointer is over the band. On tablets and phones they do not move on; the three panels
