@@ -1,20 +1,18 @@
 'use client';
 
-/* The home page: six sections, each beside a live stage or a control the visitor can operate.
-   Hero, technology showcase, AI, roles, set-up, demo wall; then what shipped recently and the closing call. */
+/* The home page: each section sits beside a live stage or a control the visitor can operate.
+   Hero, technology showcase, capabilities, AI, roles, set-up, demo wall; then what is coming and the closing call. */
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import Link from 'next/link';
-import {
-  ArrowRight, ChevronLeft, ChevronRight, Clock, FlaskConical, Link2, PenLine, Play, Sparkles, User,
-} from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, FlaskConical, Link2, PenLine, Play, Sparkles, User } from 'lucide-react';
 import Stage, { stageFontClass, type StageHandle } from './Stage';
 import { SCENE_ORDER, TECH } from './stage/scenes';
 import { sqWin, stepCard, stepHead } from './stage/kit';
-import { KitIcon, LiveCTA, LivePage, SceneCard, Seg } from './parts';
-import {
-  ASSISTANTS, DEPLOYMENT, ORBIT_INNER, ORBIT_OUTER, PROOF, ROLES, RUN_ON, SHIPPED, type Satellite,
-} from './data';
+import { Figure, KitIcon, LiveCTA, LivePage, SceneCard, Seg } from './parts';
+import Capabilities from './Capabilities';
+import Roadmap from './Roadmap';
+import { ASSISTANTS, DEPLOYMENT, ORBIT_INNER, ORBIT_OUTER, PROOF, ROLES, RUN_ON, type Satellite } from './data';
 import { EXAMPLES, TECHNOLOGIES, draftFlow, type Draft, type Technology } from './draft';
 import { draftWithAi } from './assist';
 import { openBookDemo } from '../enquiry/bookDemo';
@@ -30,10 +28,18 @@ function Hero() {
         <span className="eyebrow lv-caps">
           <Sparkles /> Plan · Build · Test · Ship
         </span>
-        <h1>
-          From idea to production.
-          <br />
-          <span className="gradient-text">AI drives every step.</span>
+        {/* each line rises from behind its own edge; see "motion" in live.css */}
+        <h1 className="lv-lines">
+          <span className="ln">
+            {'From idea to production.'.split(' ').map((word, w, all) => (
+              <span key={word} className="wd" style={{ '--w': w } as CSSProperties}>
+                {w < all.length - 1 ? `${word} ` : word}
+              </span>
+            ))}
+          </span>{' '}
+          <span className="ln" style={{ '--w': 4 } as CSSProperties}>
+            <span className="gradient-text">AI drives every step.</span>
+          </span>
         </h1>
         <p className="lv-lede">
           One intelligent workspace to plan projects, engineer quality, automate testing, and accelerate software
@@ -61,7 +67,7 @@ function Hero() {
         <ul className="lv-proof" aria-label="SimplifyQA in numbers">
           {PROOF.map(([figure, label]) => (
             <li key={label}>
-              <b>{figure}</b>
+              <Figure value={figure} />
               {label}
             </li>
           ))}
@@ -551,38 +557,17 @@ function DemoWall() {
   );
 }
 
-/* ---------- recently shipped ---------- */
-function Shipped() {
-  return (
-    <section style={{ padding: '30px 0 40px' }}>
-      <div className="lv-wrap">
-        <span className="eyebrow" style={{ marginBottom: 14 }}>
-          <Clock /> Recently shipped
-        </span>
-        <div className="lv-shipped">
-          {SHIPPED.map((s) => (
-            <div key={s.name}>
-              <small>{s.when}</small>
-              <b>{s.name}</b>
-              <span>{s.text}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export default function LiveHomePage() {
   return (
     <LivePage>
       <Hero />
       <TechShowcase />
+      <Capabilities />
       <AiOnce />
       <Roles />
       <Setup />
       <DemoWall />
-      <Shipped />
+      <Roadmap />
       <LiveCTA />
     </LivePage>
   );

@@ -11,6 +11,22 @@ export function GET() {
 
 ${SITE_NAME} is one workspace for project management, test management, no-code test automation, defects, execution and reports. It automates eight technologies: Web, Android, iOS, Desktop, Mainframe, SAP, API and Database.
 
+## Capabilities
+
+- API tests: REST, GraphQL (as the body of a REST call) and gRPC, with assertions on status, headers, body and response time. Postman collections can be imported.
+- Database checks: MySQL, PostgreSQL, Oracle, SQL Server, Db2 and MongoDB, inside the same test.
+- Service Virtualization: mock a REST API; rules on the request decide which response is returned.
+- Conditions and loops as test steps: IF, ELSE, FOR, WHILE.
+- Test data: iterations, formulas in cells, run-time parameters, protected values masked.
+- Files and documents: text in a PDF, Excel and CSV cells, JSON comparison, downloaded files.
+- Workflow Builder: test cases chained on a canvas with conditions and loops.
+- Evidence: step screenshots, a video of the run, network logs.
+- Traceability: RTM (epic, feature, user story, test case, defect) and Impact Analysis.
+
+## What is coming
+
+In progress: an AI agent on the desktop, Playwright tests beside no-code tests, and more of the testing lifecycle from AI assistants through SimplifyQA MCP. Planned next: a rebuilt execution engine, deeper SAP support and closer work with Jira and Azure DevOps. This is direction, not a commitment to dates.
+
 ## Product
 
 - [Platform](${SITE_URL}/platform): Seven areas on one page, each with a live demo: project management, test management, test automation, AI test assistant, defect management, release orchestration, and insights and reports.

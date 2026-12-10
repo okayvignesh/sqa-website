@@ -139,5 +139,6 @@ import { SCENES } from './scenes';
   Stage.setVoice = t => { TTS = t; if (t) all.forEach(s => s.ui.nar.hidden = false); };
   Stage.all = all;
 
-export { Stage };
+/* index and apply are also used on their own by small looping screens outside a stage (see Mini.tsx) */
+export { Stage, index as indexBeat, apply as applyBeat };
 export default Stage;

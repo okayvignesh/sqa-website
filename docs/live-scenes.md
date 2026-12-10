@@ -11,8 +11,8 @@ Newsletters section. How the site is built and maintained is in
 
 | Address | What is there |
 |---|---|
-| `/` | Hero with the 30-second story, technology showcase, AI section with "describe a flow you test", roles, set-up, the demo wall, recently shipped. |
-| `/platform` | Seven platform areas on one page, each with its demos. `/platform#test-automation` opens on an area. |
+| `/` | Hero with the 30-second story, technology showcase, the capabilities band (nine panels, each with a small live screen), AI section with "describe a flow you test", roles, set-up, the demo wall, what is coming (shipped, in progress, next, and the vision). |
+| `/platform` | Seven platform areas on one page, each with its demos, then the capabilities band. `/platform#test-automation` opens on an area. |
 | `/mcp` | SimplifyQA MCP: demos in the assistant the visitor picks, how it works, the install block, what works where. |
 | `/demos` | All 21 demos. `/demos?scene=<id>#player` opens on one. |
 | `/pricing` | Package builder, and the two licences: enterprise (for a company) and individual (for one person). |
@@ -61,8 +61,11 @@ ten attempts per ten minutes from one address.
 src/redesign/live/         the new pages, the scene player, their wording and styles
   Stage.tsx                <Stage scene="…" /> plays one scene
   stage/                   the player, the screen kit, the 29 scripts, their styles
+  Mini.tsx, minis.ts, minis.css   small looping screens (capability panels, the desktop app preview)
+  Capabilities.tsx         the dark band: three groups of three panels
+  Roadmap.tsx              what is coming, and the vision
   data.ts, company.ts      wording, numbers and company facts
-  live.css                 page styles (class names start with lv-)
+  live.css                 page styles (class names start with lv-), including the motion rules
 src/redesign/newsletters/  newsletter pages, the shipped issue, rich-text styles
 src/redesign/enquiry/      the form, the booking dialog, the contact message
 src/lib/enquiries.ts, enquiryFields.ts, mailer.ts, models/Enquiry.ts
@@ -71,6 +74,8 @@ public/stage/, public/people/, public/brand/, public/newsletters/
 ```
 
 For tests, every stage exposes its player: `document.querySelector('.stage').__stage`.
+Every small screen does the same: `document.querySelector('.lv-mini').__mini.show(take, moment)`
+holds one take at a moment from 0 to 1.
 
 ## Settings
 
@@ -104,6 +109,8 @@ One package was added: `nodemailer` (with its types), for the emails.
 - An audit of all 16 public pages: every link answers, every button has an action, every image loads, none of the removed wording is left, every old address redirects, every write endpoint refuses an anonymous caller.
 - Every chapter of all 29 scenes at 1440 and 390 pixels wide.
 - Every control on the new pages, at 1440 and 390 pixels wide.
+- Every take of the nine capability screens and the desktop app preview held on its last frame at 1440, 1024, 820, 390 and 360 pixels wide: nothing cut off, no script errors, nothing wider than the screen.
+- Every public page scrolled slowly from top to bottom at 1440, 820 and 390 pixels wide: the top of the page is fully shown after its entrance, and nothing is left hidden by the reveal-on-scroll.
 - The enquiry flow end to end against a local database: company and individual enquiries, validation, booked slot, the failure path, the contact form, the admin list, updates and CSV.
 - Delivery in every mode, against a local mail catcher and channel catcher: email only, channel only in three formats, acknowledgement on and off, mail server down, nothing configured.
 
@@ -115,3 +122,5 @@ One package was added: `nodemailer` (with its types), for the emails.
 - The Scroll page was not checked line by line against the Scroll product; only its counts and its speed figure were removed.
 - The privacy and terms pages are plain-language summaries, not the legal documents.
 - The customer logos on `/customer-success` are shown as before; permission for each is for the business to confirm.
+- The capability screens were drawn from the product's code (action names, operators, methods, status codes), not from a running product. The desktop app preview shows a product that is still being built and is labelled so.
+- "What is coming" is wording for the Product Owner to confirm before it is public.

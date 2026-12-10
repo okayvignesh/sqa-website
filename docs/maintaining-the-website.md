@@ -32,6 +32,9 @@ Nothing else runs. There is no separate back-end service and no content system t
 | Wording on the home, platform, MCP, pricing pages | A developer | `src/redesign/live/data.ts` |
 | Company facts, leadership, integrations list, security statements | A developer | `src/redesign/live/company.ts` |
 | A demo scene | A developer | `src/redesign/live/stage/scenes.js` |
+| A capability panel: its title and sentence | A developer | `CAPABILITY_TABS` in `src/redesign/live/data.ts` |
+| A capability panel: its small screen | A developer | `src/redesign/live/minis.ts` |
+| What is coming, and the vision | A developer, after the Product Owner agrees the wording | `ROADMAP` and `VISION` in `src/redesign/live/data.ts` |
 | Navigation and footer links | A developer | `src/redesign/Navbar.tsx`, `src/redesign/Footer.tsx` |
 | Who receives enquiries | A developer, or DevOps | the four people in `DEFAULT_NOTIFY_TO` (`src/lib/mailer.ts`); `ENQUIRY_NOTIFY_TO` replaces the list without a code change |
 | The calendar, mail settings | DevOps | environment settings, listed in `.env.local.example` |
@@ -51,6 +54,24 @@ Content written in the admin area goes live at once, with no deployment. Everyth
   the team.
 - Posts are written only through `/api/admin/posts`, which needs a login. The public
   `/api/blog` endpoints are read-only.
+- A capability panel says only what the product does today, in the product's own words
+  (action names, operators, methods, status codes). Its records are demo data.
+- "What is coming" carries no dates and says so on the page. An item moves to "Shipped"
+  only when it is released.
+
+## Motion
+
+Three things move, and all three stop for people who ask their device for less motion.
+
+- The top of every page arrives in order when the page opens. It is CSS only (see "motion"
+  in `live.css`), so it runs before any script.
+- Further down, parts rise into place as they are scrolled to. `LivePage` in `parts.tsx`
+  does this. It holds back only what is below the screen when the page opens, so nothing
+  stays hidden if the script does not run. To include a new kind of part, add its class to
+  `REVEAL` there.
+- The capability groups move on by themselves until the visitor picks one, and wait while
+  the pointer is over the band. On tablets and phones they do not move on; the three panels
+  become one row that is swiped sideways.
 
 ## Newsletters
 

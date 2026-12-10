@@ -93,6 +93,108 @@ export const AREAS: Area[] = [
   { k: 'Insights & Reports', s: 'Dashboards and reports', i: 'chart', h: 'See where the release stands.', f: ['Step-by-step reports with screenshots', 'Built-in dashboards with ready-made charts', 'PDF export'], sc: ['release', 'payment'] },
 ];
 
+/* ---------- capabilities: three groups of three, each panel with a small live screen ----------
+   `k` names the screen in minis.ts. Every sentence here was checked against the product:
+   say only what the screen in the product can do today. */
+export type Capability = { k: string; title: string; text: string; color: string; seconds: number; alt: string };
+export const CAPABILITY_TABS: Array<{ label: string; icon: string; panels: Capability[] }> = [
+  {
+    label: 'Test every layer', icon: 'layers',
+    panels: [
+      {
+        k: 'api', title: 'API tests', color: '#7C3AED', seconds: 7,
+        text: 'REST, GraphQL and gRPC calls as test steps. Assert on status, headers, body and response time. Bring your Postman collections.',
+        alt: 'An API call is sent, the response arrives and the assertions pass. The example repeats for REST, GraphQL and gRPC.',
+      },
+      {
+        k: 'db', title: 'Database checks', color: '#0E7490', seconds: 7,
+        text: 'Query MySQL, PostgreSQL, Oracle, SQL Server, Db2 or MongoDB inside the same test, and check what was really saved.',
+        alt: 'A query runs on a test database, one row comes back and its status is checked. The example repeats for six databases.',
+      },
+      {
+        k: 'mock', title: 'Service Virtualization', color: '#B45309', seconds: 9,
+        text: 'Mock a REST API that is not ready yet. Rules on the request decide which response comes back.',
+        alt: 'A mock payments API receives two calls. A large amount matches a rule and gets 403. A small amount gets the default 200.',
+      },
+    ],
+  },
+  {
+    label: 'Logic and data, no code', icon: 'tree',
+    panels: [
+      {
+        k: 'logic', title: 'Conditions and loops', color: '#2563EB', seconds: 9,
+        text: 'IF, ELSE, FOR and WHILE are steps you add to the test. The test decides and repeats by itself.',
+        alt: 'A test runs an IF step, skips the ELSE branch, then repeats a step three times in a FOR loop.',
+      },
+      {
+        k: 'data', title: 'Test data', color: '#15803D', seconds: 8,
+        text: 'One test case, many rows. Formulas in cells, values passed between steps at run time, protected values masked.',
+        alt: 'Three rows of test data are filled in, with a masked password and a date formula, and the test runs once for each row.',
+      },
+      {
+        k: 'files', title: 'Files and documents', color: '#BE123C', seconds: 9,
+        text: 'Check the text of a PDF, read and write Excel and CSV, compare JSON, confirm a download arrived.',
+        alt: 'A test downloads a statement, checks text in the PDF, reads a cell from Excel and compares two JSON values.',
+      },
+    ],
+  },
+  {
+    label: 'Run it, prove it', icon: 'shield',
+    panels: [
+      {
+        k: 'flow', title: 'Workflow Builder', color: '#4338CA', seconds: 9,
+        text: 'Chain test cases on a canvas, with conditions and loops between them, across technologies and projects.',
+        alt: 'On a canvas, a web test case, an API test case and a database test case run in order, joined by a condition and a loop.',
+      },
+      {
+        k: 'proof', title: 'Evidence on every run', color: '#B91D2D', seconds: 8,
+        text: 'Step screenshots, a video of the run and the network calls behind it.',
+        alt: 'A report shows the video of a run, a screenshot for each step and the network calls made during it.',
+      },
+      {
+        k: 'trace', title: 'Traceability', color: '#0F766E', seconds: 8,
+        text: 'RTM links epic, feature, user story, test case and defect. Impact Analysis lists the tests a changed story touches.',
+        alt: 'A traceability matrix links epics, features, user stories, test cases and a defect. A changed story flags two test cases.',
+      },
+    ],
+  },
+];
+/** Smaller things that are also in the product, named the way the product names them. */
+export const CAPABILITY_MORE = [
+  'API Import from Postman', 'Run Time parameters', 'Import Data from Excel', 'Pipelines', 'Custom fields',
+  'Step Level Execution', 'Bulk Report Download',
+];
+
+/* ---------- what is coming: shipped, in progress, next; then the vision ----------
+   No dates here. "In progress" and "Next" are direction, not a commitment; the section says so. */
+export const ROADMAP: Array<{ stage: string; note: string; items: Array<[title: string, text: string]> }> = [
+  {
+    stage: 'Shipped', note: 'In the product today',
+    items: SHIPPED.map((s) => [`${s.name} · ${s.when}`, s.text] as [string, string]),
+  },
+  {
+    stage: 'In progress', note: 'Being built now',
+    items: [
+      ['An AI agent on your desktop', 'A desktop app with SimplifyQA built in. Ask in plain language; it works on your desktop and web applications and hands you the result to review.'],
+      ['Playwright beside no-code', 'Write Playwright tests in SimplifyQA, or bring the ones you already have, and run them beside your no-code tests.'],
+      ['More from your AI assistant', 'SimplifyQA MCP keeps growing, so more of the testing lifecycle can start from a chat.'],
+    ],
+  },
+  {
+    stage: 'Next', note: 'Planned',
+    items: [
+      ['A rebuilt execution engine', 'Faster, steadier runs.'],
+      ['Deeper SAP support', 'More of your SAP processes covered without code.'],
+      ['Closer work with Jira and Azure DevOps', 'Less moving between tools to keep work and tests in step.'],
+    ],
+  },
+];
+export const VISION = {
+  promise: 'Make quality simple, and make it provable.',
+  text: 'That is our promise for the next ten years. The next step is AI that joins the team the way a person does: it is given a role, its work is checked before it is trusted, and everything it does stays on record.',
+  note: 'This is our direction, not a commitment to dates. Plans can change.',
+};
+
 /* ---------- SimplifyQA MCP ---------- */
 export const MCP_STATS: Array<[figure: string, label: string]> = [
   ['7', 'technologies to record and run'],
@@ -163,6 +265,9 @@ export const FACTS = [
   'Deployment: SaaS in global and India regions, or on-premise. Single sign-on, roles and privileges, audit trail.',
   'Reports: step-by-step with screenshots, PDF export, built-in dashboards, e-signature on manual runs, protected test data masked in reports.',
   'Pricing: every plan includes the ALM package; automation is added per technology. There are two licences: an enterprise licence for a company and an individual licence for one person. Pricing is tailored to team size and deployment, and includes a 14-day pilot. Exact prices come from our team: use Book a demo or the contact form, and a person replies the same working day.',
+  'Beyond the screen: API tests cover REST, GraphQL (as the body of a REST call) and gRPC, with assertions on status, headers, body and response time, and Postman collections can be imported. Database steps run on MySQL, PostgreSQL, Oracle, SQL Server, Db2 and MongoDB. Service Virtualization mocks a REST API: rules on the request decide which response is returned.',
+  'A test can hold conditions and loops (IF, ELSE, FOR, WHILE) as steps, use test data with iterations, formulas and run-time parameters, and work with files: PDF text, Excel, CSV and JSON. Workflow Builder chains test cases on a canvas. A run can keep step screenshots, a video and network logs. RTM and Impact Analysis trace requirements to test cases and defects.',
+  'What is coming. In progress: an AI agent on the desktop, Playwright tests beside no-code tests, and more of the testing lifecycle from AI assistants through SimplifyQA MCP. Planned next: a rebuilt execution engine, deeper SAP support and closer work with Jira and Azure DevOps. This is our direction, not a commitment to dates.',
 ];
 
 /** [keywords, the question shown as a suggestion, index into FACTS] */
@@ -177,6 +282,9 @@ export const ASK_TOPICS: Array<[keys: string[], question: string, fact: number]>
   [['schedul', 'nightly', 'ci', 'pipeline', 'cloud', 'parallel', 'device', 'mobile', 'android', 'ios'], 'Where and when do tests run?', 6],
   [['ai', 'model', 'key', 'story', 'data'], 'Which AI does it use?', 4],
   [['report', 'dashboard', 'pdf', 'evidence', 'signature', 'audit'], 'What reporting do we get?', 9],
+  [['api', 'apis', 'rest', 'graphql', 'grpc', 'postman', 'database', 'databases', 'sql', 'oracle', 'postgres', 'mysql', 'mongo', 'db2', 'mock', 'virtuali', 'stub'], 'Does it test APIs and databases?', 11],
+  [['condition', 'loop', 'formula', 'excel', 'csv', 'json', 'workflow', 'video', 'rtm', 'traceab', 'impact'], 'What else can a test do?', 12],
+  [['roadmap', 'coming', 'future', 'next', 'playwright', 'vision', 'upcoming'], 'What is coming next?', 13],
 ];
 export const ASK_SUGGESTIONS = [0, 2, 4, 5].map((i) => ASK_TOPICS[i][1]);
 export const ASK_UNKNOWN = 'I do not have that on this site yet. Book a demo and a solutions engineer will answer it.';
