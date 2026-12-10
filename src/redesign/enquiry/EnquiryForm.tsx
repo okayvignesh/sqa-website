@@ -1,14 +1,20 @@
 'use client';
 
 /* The enquiry form, used in the "Book a demo" dialog and on the contact page.
-   It posts to /api/enquiries. If the site could neither save nor forward the enquiry,
-   the form says so and hands the visitor an email with their details already written:
-   it never shows "received" for something that reached nobody. */
+
+   It asks for the least a person can give and still get a useful reply: who it is for
+   (my company or myself), a name, an email, the company when it is for a company, and an
+   optional message. The rest (application, technologies, team size) is asked by a person
+   on the first reply.
+
+   It posts to /api/enquiries. If the site could neither save nor forward the enquiry, the
+   form says so and hands the visitor an email with their details already written: it never
+   shows "received" for something that reached nobody. */
 
 import { useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowRight, Loader2 } from 'lucide-react';
 import {
-  EnquiryInputChecked, INTERESTS, LOCATIONS, TEAM_SIZES, fieldErrors, type EnquiryKind,
+  BUYERS, BUYER_LABEL, EnquiryInputChecked, fieldErrors, type Buyer, type EnquiryKind,
 } from '../../lib/enquiryFields';
 import { supportEmail } from '../data/offices';
 
@@ -20,6 +26,8 @@ type Props = {
   kind: EnquiryKind;
   /** Where on the site the form is shown, kept with the enquiry. */
   source: string;
+  /** Starting choice for "Who is it for?". */
+  buyer?: Buyer;
   /** Starting text for the message box, for example the package built on the pricing page. */
   interest?: string;
   submitLabel: string;
@@ -31,28 +39,28 @@ const input =
   'mt-1.5 w-full h-11 px-3.5 rounded-xl border border-ink-900/10 bg-white text-[14.5px] text-ink-900 placeholder:text-ink-400 ' +
   'focus:outline-none focus:border-[var(--enq-accent,#B91D2D)] focus:ring-2 focus:ring-[var(--enq-accent,#B91D2D)]/15 aria-[invalid=true]:border-brand-500';
 const label = 'block text-[12.5px] font-medium text-ink-700';
+const optional = <span className="font-normal text-ink-400">(optional)</span>;
 
-export default function EnquiryForm({ kind, source, interest = '', submitLabel, onDone, footer }: Props) {
-  const [v, setV] = useState({
-    name: '', email: '', company: '', jobTitle: '', phone: '', location: '', teamSize: '', message: interest, website: '',
-  });
-  const [interests, setInterests] = useState<string[]>([]);
+export default function EnquiryForm({ kind, source, buyer: startBuyer = 'company', interest = '', submitLabel, onDone, footer }: Props) {
+  const [buyer, setBuyer] = useState<Buyer>(startBuyer);
+  const [v, setV] = useState({ name: '', email: '', company: '', phone: '', message: interest, website: '' });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const openedAt = useRef(Date.now());
 
   const set = (key: keyof typeof v) => (e: { target: { value: string } }) => setV((cur) => ({ ...cur, [key]: e.target.value }));
-  const toggle = (item: string) =>
-    setInterests((cur) => (cur.includes(item) ? cur.filter((x) => x !== item) : [...cur, item]));
 
   // The visitor's own details as an email, for when the site cannot take the enquiry.
   const mailto = () => {
     const lines = [
-      `Name: ${v.name}`, `Company: ${v.company}`, v.jobTitle && `Job title: ${v.jobTitle}`, `Email: ${v.email}`,
-      v.phone && `Phone: ${v.phone}`, v.location && `Based in: ${v.location}`, v.teamSize && `Team size: ${v.teamSize}`,
-      interests.length ? `Interested in: ${interests.join(', ')}` : '', v.message && `\n${v.message}`,
+      `Name: ${v.name}`,
+      buyer === 'company' ? `Company: ${v.company}` : 'Licence for: myself (individual)',
+      `Email: ${v.email}`,
+      v.phone && `Phone: ${v.phone}`,
+      v.message && `\n${v.message}`,
     ].filter(Boolean);
-    const subject = kind === 'demo' ? `Demo request from ${v.company || v.name}` : `Message from ${v.company || v.name}`;
+    const from = buyer === 'company' ? v.company || v.name : v.name;
+    const subject = kind === 'demo' ? `Demo request from ${from}` : `Message from ${from}`;
     return `mailto:${supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
   };
 
@@ -60,8 +68,23 @@ export default function EnquiryForm({ kind, source, interest = '', submitLabel, 
     e.preventDefault();
     if (busy) return;
     const params = new URLSearchParams(window.location.search);
+    let timezone = '';
+    try {
+      timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    } catch {
+      /* older browsers: the team sets the region by hand */
+    }
     const payload = {
-      kind, ...v, interests, source,
+      kind,
+      buyer,
+      name: v.name,
+      email: v.email,
+      company: buyer === 'company' ? v.company : '',
+      phone: v.phone,
+      message: v.message,
+      website: v.website,
+      timezone,
+      source,
       pageUrl: window.location.href.slice(0, 500),
       referrer: document.referrer.slice(0, 500),
       utm: {
@@ -108,6 +131,31 @@ export default function EnquiryForm({ kind, source, interest = '', submitLabel, 
 
   return (
     <form onSubmit={submit} noValidate className="relative grid gap-4">
+      <fieldset>
+        <legend className={label}>Who is it for?</legend>
+        <div className="mt-1.5 inline-flex p-1 rounded-full border border-ink-900/10 bg-white" role="radiogroup" aria-label="Who is it for?">
+          {BUYERS.map((b) => (
+            <button
+              key={b}
+              type="button"
+              role="radio"
+              aria-checked={buyer === b}
+              onClick={() => setBuyer(b)}
+              className={`h-9 px-4 rounded-full text-[13.5px] font-medium transition-colors ${
+                buyer === b ? 'text-white bg-ink-900' : 'text-ink-600 hover:text-ink-900'
+              }`}
+            >
+              {BUYER_LABEL[b]}
+            </button>
+          ))}
+        </div>
+        <p className="mt-1.5 text-[12px] text-ink-400">
+          {buyer === 'company'
+            ? 'An enterprise licence for your team or company.'
+            : 'An individual licence, for your own work.'}
+        </p>
+      </fieldset>
+
       <div className="grid sm:grid-cols-2 gap-4">
         <label className={label}>
           Full name
@@ -115,90 +163,41 @@ export default function EnquiryForm({ kind, source, interest = '', submitLabel, 
           {err('name')}
         </label>
         <label className={label}>
-          Work email
-          <input className={input} type="email" value={v.email} onChange={set('email')} autoComplete="email" placeholder="you@company.com" aria-invalid={!!errors.email} />
+          {buyer === 'company' ? 'Work email' : 'Email'}
+          <input
+            className={input}
+            type="email"
+            value={v.email}
+            onChange={set('email')}
+            autoComplete="email"
+            placeholder={buyer === 'company' ? 'you@company.com' : 'you@example.com'}
+            aria-invalid={!!errors.email}
+          />
           {err('email')}
         </label>
+        {buyer === 'company' && (
+          <label className={label}>
+            Company
+            <input className={input} value={v.company} onChange={set('company')} autoComplete="organization" aria-invalid={!!errors.company} />
+            {err('company')}
+          </label>
+        )}
         <label className={label}>
-          Company
-          <input className={input} value={v.company} onChange={set('company')} autoComplete="organization" aria-invalid={!!errors.company} />
-          {err('company')}
-        </label>
-        <label className={label}>
-          Job title <span className="font-normal text-ink-400">(optional)</span>
-          <input className={input} value={v.jobTitle} onChange={set('jobTitle')} autoComplete="organization-title" />
-        </label>
-        <label className={label}>
-          Where are you based?
-          <select className={input} value={v.location} onChange={set('location')} aria-invalid={!!errors.location}>
-            <option value="">Choose one</option>
-            {LOCATIONS.map(([name]) => (
-              <option key={name}>{name}</option>
-            ))}
-          </select>
-          {err('location')}
-        </label>
-        <label className={label}>
-          Phone <span className="font-normal text-ink-400">(optional)</span>
+          Phone {optional}
           <input className={input} type="tel" value={v.phone} onChange={set('phone')} autoComplete="tel" aria-invalid={!!errors.phone} />
           {err('phone')}
         </label>
       </div>
 
-      {kind === 'demo' && (
-        <>
-          <fieldset>
-            <legend className={label}>
-              What do you test? <span className="font-normal text-ink-400">(optional)</span>
-            </legend>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {INTERESTS.map((item) => {
-                const on = interests.includes(item);
-                return (
-                  <button
-                    key={item}
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() => toggle(item)}
-                    className={`h-8 px-3 rounded-full border text-[12.5px] font-medium transition-colors ${
-                      on
-                        ? 'text-white border-transparent bg-[var(--enq-accent,#B91D2D)]'
-                        : 'bg-white text-ink-700 border-ink-900/10 hover:border-ink-900/25'
-                    }`}
-                  >
-                    {item}
-                  </button>
-                );
-              })}
-            </div>
-          </fieldset>
-          <label className={`${label} sm:max-w-[50%]`}>
-            Team size <span className="font-normal text-ink-400">(optional)</span>
-            <select className={input} value={v.teamSize} onChange={set('teamSize')}>
-              <option value="">Choose one</option>
-              {TEAM_SIZES.map((size) => (
-                <option key={size}>{size}</option>
-              ))}
-            </select>
-          </label>
-        </>
-      )}
-
       <label className={label}>
-        {kind === 'demo' ? (
-          <>
-            What would you like to see? <span className="font-normal text-ink-400">(optional)</span>
-          </>
-        ) : (
-          'Your message'
-        )}
+        {kind === 'demo' ? <>What would you like to see? {optional}</> : 'Your message'}
         <textarea
           className={`${input} h-auto py-2.5 resize-y`}
           rows={kind === 'demo' ? 3 : 5}
           maxLength={2000}
           value={v.message}
           onChange={set('message')}
-          placeholder={kind === 'demo' ? 'The application and the workflow you would like us to record.' : ''}
+          placeholder={kind === 'demo' ? 'The application you test and what you would like us to show.' : ''}
           aria-invalid={!!errors.message}
         />
         {err('message')}
@@ -226,9 +225,9 @@ export default function EnquiryForm({ kind, source, interest = '', submitLabel, 
         {footer}
       </div>
       <p className="text-[12px] leading-relaxed text-ink-400">
-        We use these details only to answer your enquiry. See our{' '}
+        We reply the same working day. We use these details only to answer you. See our{' '}
         <a href="/privacy" className="underline underline-offset-2 hover:text-ink-700">
-          privacy policy
+          privacy notice
         </a>
         .
       </p>

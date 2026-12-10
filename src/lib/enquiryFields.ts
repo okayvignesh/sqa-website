@@ -1,10 +1,19 @@
 /* The enquiry form's choices and its validation, shared by the browser and the server.
-   Nothing here touches the database, so client components can import it. */
+   Nothing here touches the database, so client components can import it.
+
+   The form asks for as little as possible: who it is for, a name, an email, the company
+   (only when it is for a company) and an optional message. Everything else is asked by a
+   person on the first reply. */
 
 import { z } from 'zod';
 
 export const ENQUIRY_KINDS = ['demo', 'contact'] as const;
 export type EnquiryKind = (typeof ENQUIRY_KINDS)[number];
+
+/** Who the licence is for. A company buys an enterprise licence; a person buys an individual one. */
+export const BUYERS = ['company', 'individual'] as const;
+export type Buyer = (typeof BUYERS)[number];
+export const BUYER_LABEL: Record<Buyer, string> = { company: 'My company', individual: 'Myself' };
 
 /** The stages an enquiry moves through, in order. */
 export const ENQUIRY_STATUSES = ['New', 'Contacted', 'Demo booked', 'Demo done', 'Pilot', 'Closed'] as const;
@@ -19,45 +28,39 @@ export const ENQUIRY_REGIONS = [
 ] as const;
 export type EnquiryRegion = (typeof ENQUIRY_REGIONS)[number];
 
-/** What the visitor picks under "Where are you based?", and the sales region it maps to. */
-export const LOCATIONS: Array<[label: string, region: EnquiryRegion]> = [
-  ['India', 'Africa, Europe and India'],
-  ['United States', 'USA'],
-  ['Europe', 'Africa, Europe and India'],
-  ['Africa', 'Africa, Europe and India'],
-  ['Malaysia or Singapore', 'Malaysia, Singapore, Australia and Far East'],
-  ['Australia or New Zealand', 'Malaysia, Singapore, Australia and Far East'],
-  ['Rest of Asia', 'Malaysia, Singapore, Australia and Far East'],
-  ['Middle East', 'Other'],
-  ['Somewhere else', 'Other'],
-];
-export const regionFor = (location: string): EnquiryRegion =>
-  LOCATIONS.find(([label]) => label === location)?.[1] ?? 'Other';
-
-export const TEAM_SIZES = ['1 to 10', '11 to 50', '51 to 200', 'More than 200'] as const;
-
-export const INTERESTS = [
-  'Web', 'Mobile', 'API', 'Desktop', 'Mainframe', 'SAP', 'Database',
-  'SimplifyQA MCP', 'Test management', 'Project management',
-] as const;
+/**
+ * The sales region for a browser time zone such as "Asia/Kolkata". The visitor is not asked
+ * where they are; this is a first guess that the team can correct in the enquiries list.
+ */
+export function regionFromTimezone(tz: string): EnquiryRegion {
+  if (/^(US\/|Pacific\/Honolulu$|America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Juneau|Sitka|Nome|Adak|Yakutat|Metlakatla|Menominee|Indiana\/|Kentucky\/|North_Dakota\/))/.test(tz)) {
+    return 'USA';
+  }
+  if (/^(Europe|Africa)\//.test(tz) || /^Asia\/(Kolkata|Calcutta)$/.test(tz)) return 'Africa, Europe and India';
+  if (
+    /^Australia\//.test(tz) ||
+    /^Pacific\/(Auckland|Chatham)$/.test(tz) ||
+    /^Asia\/(Kuala_Lumpur|Kuching|Singapore|Brunei|Jakarta|Makassar|Jayapura|Manila|Bangkok|Ho_Chi_Minh|Saigon|Phnom_Penh|Vientiane|Hong_Kong|Macau|Shanghai|Taipei|Tokyo|Seoul)$/.test(tz)
+  ) {
+    return 'Malaysia, Singapore, Australia and Far East';
+  }
+  return 'Other';
+}
 
 const text = (max: number) => z.string().trim().max(max);
 
 export const EnquiryInput = z.object({
   kind: z.enum(ENQUIRY_KINDS).default('demo'),
+  buyer: z.enum(BUYERS).default('company'),
   name: text(120).min(2, 'Please enter your name.'),
   email: text(200).email('Please enter a valid email address.'),
-  company: text(160).min(2, 'Please enter your company.'),
-  jobTitle: text(120).default(''),
+  company: text(160).default(''),
   phone: text(40)
     .regex(/^[+()\d\s.-]*$/, 'Use digits, spaces and + ( ) - only.')
     .default(''),
-  location: z.enum(LOCATIONS.map(([label]) => label) as [string, ...string[]], {
-    message: 'Please choose where you are based.',
-  }),
-  teamSize: z.union([z.enum(TEAM_SIZES), z.literal('')]).default(''),
-  interests: z.array(z.enum(INTERESTS)).max(INTERESTS.length).default([]),
   message: text(2000).default(''),
+  // filled in by the page, not by the visitor
+  timezone: text(60).default(''),
   source: text(120).default(''),
   pageUrl: text(500).default(''),
   referrer: text(500).default(''),
@@ -70,8 +73,11 @@ export const EnquiryInput = z.object({
 });
 export type EnquiryInputData = z.infer<typeof EnquiryInput>;
 
-/** A message needs its text; a demo request does not. */
+/** A company enquiry needs the company's name; a message needs its text. */
 export const EnquiryInputChecked = EnquiryInput.superRefine((v, ctx) => {
+  if (v.buyer === 'company' && v.company.length < 2) {
+    ctx.addIssue({ code: 'custom', path: ['company'], message: 'Please enter your company.' });
+  }
   if (v.kind === 'contact' && v.message.length < 10) {
     ctx.addIssue({ code: 'custom', path: ['message'], message: 'Please tell us a little more.' });
   }

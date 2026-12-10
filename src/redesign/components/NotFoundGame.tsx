@@ -25,10 +25,10 @@ type Mode = 'landing' | 'playing';
 /* -------------------------------------------------------------------------- */
 
 const QUICK_LINKS = [
-  { label: 'Platform',          href: '/platform/test-management' },
+  { label: 'Platform',          href: '/platform' },
   { label: 'Pricing',           href: '/pricing' },
-  { label: 'Customer success',  href: '/customer-success' },
-  { label: 'Blog',              href: '/blog' },
+  { label: 'Customers',         href: '/customer-success' },
+  { label: 'Newsletters',       href: '/newsletters' },
   { label: 'Contact',           href: '/contact' },
 ];
 

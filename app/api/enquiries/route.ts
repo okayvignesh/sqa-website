@@ -10,7 +10,8 @@ const MAX_BODY = 20_000;
 /**
  * POST /api/enquiries: a demo request or a message from the website.
  *
- * 201 { ok: true, reference, stored, notified, token }  the enquiry reached the team (saved, notified, or both)
+ * 201 { ok: true, reference, stored, notified, token }  the enquiry reached the team: saved in the list,
+ *                                                        sent to the team by email or channel, or both
  * 400 { ok: false, errors }                              a field is missing or wrong
  * 413 { ok: false }                                      far larger than the form can produce
  * 429 { ok: false }                                      too many from one address in ten minutes

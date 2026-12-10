@@ -3,7 +3,10 @@ import { getCurrentUser } from '../../../../../src/lib/auth';
 
 export const dynamic = 'force-dynamic';
 
-export default async function NewPostPage() {
-  const user = await getCurrentUser();
-  return <PostEditor mode="new" defaultAuthorName={user?.name || user?.email || ''} />;
+type Props = { searchParams: Promise<{ category?: string }> };
+
+// /admin/posts/new writes a blog post; /admin/posts/new?category=Newsletter writes a newsletter.
+export default async function NewPostPage({ searchParams }: Props) {
+  const [{ category }, user] = await Promise.all([searchParams, getCurrentUser()]);
+  return <PostEditor mode="new" defaultAuthorName={user?.name || user?.email || ''} defaultCategory={category} />;
 }

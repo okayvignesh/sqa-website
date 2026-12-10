@@ -22,10 +22,9 @@ const productJsonLd = {
   applicationSubCategory: 'Knowledge base and documentation software',
   operatingSystem: 'Web',
   url: `${SITE_URL}/scroll`,
-  publisher: { '@type': 'Organization', name: 'SimplifyQA', url: SITE_URL },
+  publisher: { '@type': 'Organization', name: 'Simplify3x Software Private Limited', url: 'https://simplify3x.com' },
   description:
     'AI-native documentation platform with real-time collaboration, document version history, semantic search, MCP-powered AI writing, diagram generation, and QA-native blocks for teams on SimplifyQA.',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', category: 'Free trial' },
   featureList: [
     'Real-time collaborative editing with live cursors',
     'Document version history with restore',

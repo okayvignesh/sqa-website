@@ -163,7 +163,7 @@ export function LiveCTA() {
         <div className="lv-cta">
           <h2>See it on your own application.</h2>
           <p className="lv-lede">
-            A 30-minute walkthrough with a solutions engineer. Bring a real workflow and we will record it live.
+            A live walkthrough with a solutions engineer. Bring a real workflow and we will record it live.
           </p>
           <div className="lv-cta-row" style={{ marginTop: 0 }}>
             <button type="button" className="btn-primary" onClick={() => openBookDemo()}>

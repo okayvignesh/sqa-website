@@ -5,6 +5,8 @@
 export const BOOK_DEMO_EVENT = 'sq:book-demo';
 
 export type BookDemoDetail = {
+  /** Preselects "Who is it for?": a company (enterprise licence) or one person (individual licence). */
+  buyer?: 'company' | 'individual';
   /** Pre-fills "What would you like to see?", for example the package built on the pricing page. */
   interest?: string;
   /** Where on the site the visitor asked, kept with the enquiry: "pricing", "mcp", … */

@@ -62,10 +62,10 @@ function loadCalendly(): Promise<void> {
 }
 
 const NEXT_STEPS: Array<[title: string, text: string]> = [
-  ['You tell us what you test', 'A few details, so the demo is about your application.'],
-  ['We reply the same working day', 'Someone from our team confirms your slot by email.'],
-  ['A solutions engineer prepares', 'Your workflow, on the technologies you named.'],
-  ['30-minute live demo', 'Then a 14-day pilot, if it fits.'],
+  ['You tell us who you are', 'A name, an email, and whether it is for your company or for yourself.'],
+  ['We reply the same working day', 'A person from our team, by email. You also get a reference at once.'],
+  ['A solutions engineer shows it', 'A live demo on a flow like yours.'],
+  ['You try it', 'A 14-day pilot, then a quote for the licence that fits.'],
 ];
 
 export default function BookDemoModal() {
@@ -196,7 +196,7 @@ export default function BookDemoModal() {
                     Book a demo
                   </div>
                   <div className="text-[12px] leading-tight truncate text-ink-500">
-                    {onCalendar ? 'Step 2 of 2 · Pick a time' : 'Step 1 of 2 · Tell us what you test'}
+                    {onCalendar ? 'Step 2 of 2 · Pick a time' : 'Step 1 of 2 · Your details'}
                   </div>
                 </div>
               </div>
@@ -217,7 +217,7 @@ export default function BookDemoModal() {
                     See SimplifyQA on your own application.
                   </h3>
                   <p className="mt-2 text-[13px] leading-relaxed text-ink-500">
-                    A 30-minute walkthrough with a solutions engineer. Bring a real workflow and we will record it live.
+                    A live walkthrough with a solutions engineer. Bring a real workflow and we will record it live.
                   </p>
                 </div>
                 <ol className="space-y-3.5">
@@ -250,6 +250,7 @@ export default function BookDemoModal() {
                   <EnquiryForm
                     kind="demo"
                     source={detail.source || 'book a demo'}
+                    buyer={detail.buyer}
                     interest={detail.interest}
                     submitLabel="Continue to pick a time"
                     onDone={setOutcome}

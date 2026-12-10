@@ -70,7 +70,7 @@ export default function BlogPage({ posts, initialQuery = '' }: Props) {
       </section>
 
       {/* Controls */}
-      <section className="relative pb-8">
+      <section className={posts.length ? 'relative pb-8' : 'hidden'}>
         <Container size="wide">
           <div className="rounded-3xl glass-strong p-4 sm:p-5 flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
             <div className="flex flex-wrap items-center gap-2">
@@ -130,7 +130,15 @@ export default function BlogPage({ posts, initialQuery = '' }: Props) {
               </div>
             </Link>
           ) : (
-            <div className="text-center py-16 text-ink-500">No posts match your search.</div>
+            <div className="text-center py-16 text-ink-500">
+              {posts.length ? (
+                'No posts match your search.'
+              ) : (
+                <>
+                  No articles yet. Our <Link href="/newsletters" className="text-brand-700 font-medium underline underline-offset-2">newsletters</Link> are the place to start.
+                </>
+              )}
+            </div>
           )}
 
           {/* Grid */}

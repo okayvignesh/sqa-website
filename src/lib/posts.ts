@@ -1,5 +1,15 @@
-// Public-facing post shape used by client components. Kept stable so the UI
-// does not change when we move between Mongo / fallback static data.
+// Published writing shown on the site: blog posts and newsletters.
+// Both are "posts" in MongoDB, written in the admin editor. A newsletter is a post whose
+// category is "Newsletter"; it is listed under /newsletters and left out of /blog.
+//
+// Nothing here invents content. With no database, or an empty one, the blog is simply empty,
+// and the newsletters page shows the issues that ship with the site (BUILT_IN_ISSUES).
+
+import { connectMongo } from './mongodb';
+import { Post } from './models/Post';
+import { BUILT_IN_ISSUES } from '../redesign/newsletters/issues';
+
+// Public-facing post shape used by client components.
 export type PublicPost = {
   slug: string;
   title: string;
@@ -18,25 +28,7 @@ export type PublicPost = {
   };
 };
 
-import { connectMongo } from './mongodb';
-import { Post } from './models/Post';
-
-const STATIC_FALLBACK: PublicPost[] = [
-  {
-    slug: 'building-quality-tuned-llms',
-    title: 'Building quality-tuned LLMs for the SimplifyQA AI Studio',
-    excerpt:
-      'How we trained, evaluated, and grounded a model specifically for QA workflows, and why generic LLMs fall short.',
-    content:
-      "<p>When we set out to build an AI assistant for quality engineering, we already knew the headline answer wouldn't be 'bigger model.' It was going to be 'right model for the job, grounded in the customer's data, evaluated on the tasks that actually matter.'</p>",
-    category: 'Engineering',
-    author: { name: 'Anika Reddy', role: 'Principal AI Engineer' },
-    publishedAt: '2026-03-28T00:00:00.000Z',
-    readTime: '9 min read',
-    featuredImage: '',
-    tags: ['AI', 'LLM', 'Engineering'],
-  },
-];
+export const NEWSLETTER_CATEGORY = 'Newsletter';
 
 function isMongoConfigured() {
   return Boolean(process.env.MONGODB_URI);
@@ -69,30 +61,65 @@ function serialize(doc: any): PublicPost {
   };
 }
 
+/** Published blog posts, newest first. Newsletters are not included. */
 export async function listPosts(): Promise<PublicPost[]> {
-  if (!isMongoConfigured()) return STATIC_FALLBACK;
+  if (!isMongoConfigured()) return [];
   try {
     await connectMongo();
-    const docs = await Post.find({ published: true }).sort({ publishedAt: -1 }).lean();
-    if (!docs.length) return STATIC_FALLBACK;
+    const docs = await Post.find({ published: true, category: { $ne: NEWSLETTER_CATEGORY } })
+      .sort({ publishedAt: -1 })
+      .lean();
     return docs.map(serialize);
   } catch (err) {
-    console.warn('listPosts: falling back to static data,', (err as Error).message);
-    return STATIC_FALLBACK;
+    console.warn('listPosts: could not read posts,', (err as Error).message);
+    return [];
   }
 }
 
+/** One published post by slug, whatever its category. */
 export async function getPostBySlug(slug: string): Promise<PublicPost | null> {
-  if (!isMongoConfigured()) {
-    return STATIC_FALLBACK.find((p) => p.slug === slug) ?? null;
-  }
+  if (!isMongoConfigured()) return null;
   try {
     await connectMongo();
     const doc = await Post.findOne({ slug, published: true }).lean();
-    if (!doc) return STATIC_FALLBACK.find((p) => p.slug === slug) ?? null;
-    return serialize(doc);
+    return doc ? serialize(doc) : null;
   } catch (err) {
-    console.warn('getPostBySlug: falling back to static data,', (err as Error).message);
-    return STATIC_FALLBACK.find((p) => p.slug === slug) ?? null;
+    console.warn('getPostBySlug: could not read the post,', (err as Error).message);
+    return null;
   }
+}
+
+/**
+ * Newsletter issues, newest first: the ones published from the admin editor, plus the issues
+ * that ship with the site. An issue saved in the editor under the same slug replaces the
+ * shipped one, so editing or unpublishing it there takes effect.
+ */
+export async function listNewsletters(): Promise<PublicPost[]> {
+  let fromDb: PublicPost[] = [];
+  let taken = new Set<string>();
+  if (isMongoConfigured()) {
+    try {
+      await connectMongo();
+      const docs = await Post.find({ category: NEWSLETTER_CATEGORY }).sort({ publishedAt: -1 }).lean();
+      taken = new Set(docs.map((d: any) => d.slug));
+      fromDb = docs.filter((d: any) => d.published).map(serialize);
+    } catch (err) {
+      console.warn('listNewsletters: could not read newsletters,', (err as Error).message);
+    }
+  }
+  const shipped = BUILT_IN_ISSUES.filter((i) => !taken.has(i.slug));
+  return [...fromDb, ...shipped].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+}
+
+export async function getNewsletterBySlug(slug: string): Promise<PublicPost | null> {
+  if (isMongoConfigured()) {
+    try {
+      await connectMongo();
+      const doc = await Post.findOne({ slug, category: NEWSLETTER_CATEGORY }).lean();
+      if (doc) return (doc as any).published ? serialize(doc) : null;
+    } catch (err) {
+      console.warn('getNewsletterBySlug: could not read the issue,', (err as Error).message);
+    }
+  }
+  return BUILT_IN_ISSUES.find((i) => i.slug === slug) ?? null;
 }

@@ -162,7 +162,7 @@ export const FACTS = [
   'Integrations: two-way sync with Jira and Azure DevOps; Slack and Microsoft Teams notifications.',
   'Deployment: SaaS in global and India regions, or on-premise. Single sign-on, roles and privileges, audit trail.',
   'Reports: step-by-step with screenshots, PDF export, built-in dashboards, e-signature on manual runs, protected test data masked in reports.',
-  'Pricing: every plan includes the ALM package; automation is added per technology. Pricing is tailored to team size and deployment, and includes a 14-day pilot. Exact prices come from a demo call.',
+  'Pricing: every plan includes the ALM package; automation is added per technology. There are two licences: an enterprise licence for a company and an individual licence for one person. Pricing is tailored to team size and deployment, and includes a 14-day pilot. Exact prices come from our team: use Book a demo or the contact form, and a person replies the same working day.',
 ];
 
 /** [keywords, the question shown as a suggestion, index into FACTS] */
@@ -172,7 +172,7 @@ export const ASK_TOPICS: Array<[keys: string[], question: string, fact: number]>
   [['mcp', 'claude', 'cursor', 'copilot', 'assistant', 'devin', 'codex', 'windsurf'], 'Which AI assistants work with it?', 3],
   [['jira', 'azure', 'integrat', 'slack', 'teams'], 'What does it integrate with?', 7],
   [['premise', 'on-prem', 'deploy', 'host', 'saas', 'region'], 'Can we host it ourselves?', 8],
-  [['price', 'pricing', 'cost', 'licen', 'pilot', 'trial'], 'How is it priced?', 10],
+  [['price', 'pricing', 'cost', 'licen', 'pilot', 'trial', 'buy', 'individual', 'enterprise', 'quote', 'contact', 'sales'], 'How is it priced?', 10],
   [['heal', 'locator', 'flaky', 'maintenance'], 'What is self-healing?', 5],
   [['schedul', 'nightly', 'ci', 'pipeline', 'cloud', 'parallel', 'device', 'mobile', 'android', 'ios'], 'Where and when do tests run?', 6],
   [['ai', 'model', 'key', 'story', 'data'], 'Which AI does it use?', 4],

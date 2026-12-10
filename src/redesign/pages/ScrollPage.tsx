@@ -73,10 +73,10 @@ const V = {
 const AMBER = '#F59E0B';
 
 const stats = [
-  { v: '120+', k: 'Shipped features' },
-  { v: '12+',  k: 'AI capabilities' },
-  { v: '5',    k: 'QA-native block types' },
-  { v: '100+', k: 'Fine-grained privileges' },
+  { v: 'Docs',   k: 'Written together, live' },
+  { v: 'Canvas', k: 'Diagrams beside the text' },
+  { v: 'AI',     k: 'Drafting and answers from your pages' },
+  { v: 'QA',     k: 'Test cases and reports as blocks' },
 ];
 
 const pillars = [
@@ -158,7 +158,7 @@ const blocks = [
   {
     icon: <LayoutDashboard className="w-5 h-5" />,
     title: 'Dashboard Widgets',
-    body: '10+ live SimplifyQA metric widgets, execution status, pass rate trend, defect count, release health, traceability coverage.',
+    body: 'Live SimplifyQA metric widgets: execution status, pass rate trend, defect count and traceability coverage.',
   },
 ];
 
@@ -184,9 +184,9 @@ const compareRows: CompareRow[] = [
   { feature: 'Live test-case blocks',        cells: ['no', 'no', 'no', 'no'],           scroll: 'First-class, versioned, live pass/fail' },
   { feature: 'Live execution reports',       cells: ['no', 'no', 'no', 'no'],           scroll: 'Five-stage drill-down, always current' },
   { feature: 'Auto-generated traceability',  cells: ['no', 'no', 'no', 'no'],           scroll: 'Requirements ↔ tests ↔ defects, from real data' },
-  { feature: 'Real-time collaboration',      cells: ['partial', 'yes', 'partial', 'yes'], scroll: 'Yjs CRDT · live cursors · 260K ops/sec' },
+  { feature: 'Real-time collaboration',      cells: ['partial', 'yes', 'partial', 'yes'], scroll: 'Live co-editing with live cursors' },
   { feature: 'Version history & restore',    cells: ['yes', 'partial', 'yes', 'partial'], scroll: 'Every page + block versioned, restore any point' },
-  { feature: 'MCP-native AI (grounded)',     cells: ['no', 'partial', 'partial', 'no'], scroll: '12+ capabilities · multi-LLM · full audit log' },
+  { feature: 'MCP-native AI (grounded)',     cells: ['no', 'partial', 'partial', 'no'], scroll: 'Multi-LLM, with a full audit log' },
   // Deck / presentation generation is deferred for now.
   // { feature: 'AI diagram + presentation',    cells: ['no', 'partial', 'no', 'no'],      scroll: 'Mermaid diagrams + web-native decks' },
   { feature: 'AI diagram generation',        cells: ['no', 'partial', 'no', 'no'],      scroll: 'Mermaid flowcharts, sequence, ER, and mindmaps' },
@@ -426,7 +426,7 @@ export default function ScrollPage() {
             <Reveal><VEyebrow icon={<Brain className="w-3.5 h-3.5" />}>AI capabilities</VEyebrow></Reveal>
             <Reveal delay={0.05}>
               <h2 className="mt-5 font-display text-display-md text-ink-900 text-balance">
-                12+ AI features. Every one through{' '}
+                AI features, every one through{' '}
                 <Grad>a hardened MCP server.</Grad>
               </h2>
             </Reveal>
@@ -604,7 +604,7 @@ export default function ScrollPage() {
                 <ul className="mt-4 space-y-3">
                   {[
                     ['Row-level security',   'Multi-tenant isolation baked into every query.'],
-                    ['100+ privileges',      'Fine-grained RBAC that mirrors real org structures.'],
+                    ['Fine-grained privileges', 'Role-based access that mirrors real org structures.'],
                     ['Full audit log',       'Every AI call, every doc change, every permission event.'],
                     ['Version history',      'Full page + block history with restore.'],
                   ].map(([t, d]) => (
@@ -690,7 +690,7 @@ const scrollFaqs = [
   },
   {
     q: 'What AI capabilities are included?',
-    a: '12+ features via a hardened MCP server: writing assistant, tone and style control, semantic search, conversational Q&A grounded in your pages, AI diagram generation (Mermaid), and AI-from-repository. Multi-LLM (OpenAI, Anthropic, Google, Azure) with per-org cost caps, per-user rate limits, and full audit logging.',
+    a: 'Through a hardened MCP server: writing assistant, tone and style control, semantic search, conversational Q&A grounded in your pages, AI diagram generation (Mermaid), and AI-from-repository. Multi-LLM (OpenAI, Anthropic, Google, Azure) with per-org cost caps, per-user rate limits, and full audit logging.',
   },
   {
     q: 'What integrations ship out of the box?',

@@ -1,5 +1,6 @@
 /* eslint-disable no-console */
-// Seeds MongoDB with the static blog data from src/utils/blogData.ts.
+// Copies the newsletter issues that ship with the site into MongoDB, so they can be edited in the
+// admin editor like any other issue. An issue that is already in the database is left alone.
 // Usage:
 //   1) Put MONGODB_URI in .env.local
 //   2) npm run seed
@@ -8,7 +9,7 @@ loadEnv({ path: '.env.local' });
 loadEnv(); // also load .env if present, without overriding
 import { connectMongo } from '../src/lib/mongodb';
 import { Post } from '../src/lib/models/Post';
-import { blogPosts } from '../src/utils/blogData';
+import { BUILT_IN_ISSUES } from '../src/redesign/newsletters/issues';
 
 async function main() {
   if (!process.env.MONGODB_URI) {
@@ -16,34 +17,17 @@ async function main() {
     process.exit(1);
   }
   await connectMongo();
-  console.log(`Connected. Seeding ${blogPosts.length} posts…`);
-
   let created = 0;
-  let updated = 0;
-  for (const p of blogPosts) {
-    const result = await Post.findOneAndUpdate(
-      { slug: p.slug },
-      {
-        slug: p.slug,
-        title: p.title,
-        excerpt: p.excerpt,
-        content: p.content,
-        category: p.category,
-        author: { name: p.author.name, role: p.author.role, avatar: p.author.avatar ?? '' },
-        publishedAt: new Date(p.publishedDate),
-        readTime: p.readTime,
-        featuredImage: p.featuredImage,
-        tags: p.tags,
-        published: true,
-      },
-      { upsert: true, new: true, rawResult: true },
-    );
-    // @ts-expect-error mongoose typings on rawResult
-    if (result?.lastErrorObject?.updatedExisting) updated++;
-    else created++;
+  for (const issue of BUILT_IN_ISSUES) {
+    if (await Post.exists({ slug: issue.slug })) {
+      console.log(`  kept     ${issue.slug} (already in the database)`);
+      continue;
+    }
+    await Post.create({ ...issue, publishedAt: new Date(issue.publishedAt), published: true });
+    console.log(`  created  ${issue.slug}`);
+    created++;
   }
-
-  console.log(`Done. Created: ${created}, updated: ${updated}.`);
+  console.log(`Done. ${created} of ${BUILT_IN_ISSUES.length} newsletter issue(s) added.`);
   process.exit(0);
 }
 

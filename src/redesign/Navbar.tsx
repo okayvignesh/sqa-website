@@ -98,14 +98,14 @@ export default function NavbarV2({ theme = 'light' }: { theme?: Theme }) {
           </Link>
 
           {/* Desktop nav */}
-          <ul className="hidden lg:flex items-center gap-1">
+          <ul className="hidden lg:flex items-center gap-0 xl:gap-1">
             {[
               ['Platform', '/platform'],
               ['SimplifyQA MCP', '/mcp'],
               ['Demos', '/demos'],
-              ['Integrations', '/integrations'],
               ['Pricing', '/pricing'],
               ['Customers', '/customer-success'],
+              ['Newsletters', '/newsletters'],
               ['Docs', DOCS_URL],
             ].map(([label, to]) => (
               <li key={label}>
@@ -113,7 +113,7 @@ export default function NavbarV2({ theme = 'light' }: { theme?: Theme }) {
                   href={to}
                   {...(to.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   className={cn(
-                    'inline-flex items-center h-9 px-3 xl:px-4 text-sm font-medium rounded-full transition-colors whitespace-nowrap',
+                    'inline-flex items-center h-9 px-2.5 xl:px-4 text-[13.5px] xl:text-sm font-medium rounded-full transition-colors whitespace-nowrap',
                     p.link,
                   )}
                 >
@@ -124,7 +124,7 @@ export default function NavbarV2({ theme = 'light' }: { theme?: Theme }) {
           </ul>
 
           {/* CTA */}
-          <div className="hidden lg:flex items-center gap-2">
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
             {scroll || dark ? (
               <button
                 type="button"
@@ -139,7 +139,7 @@ export default function NavbarV2({ theme = 'light' }: { theme?: Theme }) {
               <button
                 type="button"
                 onClick={bookDemo}
-                className="btn-primary h-10 px-5"
+                className="btn-primary h-10 px-4 xl:px-5 whitespace-nowrap shrink-0"
               >
                 Book a demo
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -176,6 +176,8 @@ export default function NavbarV2({ theme = 'light' }: { theme?: Theme }) {
                 ['Integrations', '/integrations'],
                 ['Pricing', '/pricing'],
                 ['Customers', '/customer-success'],
+                ['Newsletters', '/newsletters'],
+                ['About', '/about'],
                 ['Docs', DOCS_URL],
               ].map(([label, to]) => (
                 <Link

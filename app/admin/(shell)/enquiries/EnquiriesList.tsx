@@ -4,8 +4,8 @@
    The team sets the owner, moves the status along and keeps notes here. */
 
 import { useEffect, useMemo, useState } from 'react';
-import { CalendarCheck, ChevronDown, Download, Loader2, Mail, Search } from 'lucide-react';
-import { ENQUIRY_REGIONS, ENQUIRY_STATUSES, type EnquiryStatus } from '../../../../src/lib/enquiryFields';
+import { CalendarCheck, ChevronDown, Download, Loader2, Mail, Search, User } from 'lucide-react';
+import { ENQUIRY_REGIONS, ENQUIRY_STATUSES, type Buyer, type EnquiryStatus } from '../../../../src/lib/enquiryFields';
 
 export type EnquiryRow = {
   _id: string;
@@ -13,13 +13,12 @@ export type EnquiryRow = {
   kind: 'demo' | 'contact';
   name: string;
   email: string;
+  /** Who the licence is for: a company (enterprise) or one person (individual). */
+  buyer: Buyer;
   company: string;
-  jobTitle: string;
   phone: string;
-  location: string;
+  timezone: string;
   region: string;
-  teamSize: string;
-  interests: string[];
   message: string;
   source: string;
   status: EnquiryStatus;
@@ -83,11 +82,11 @@ export default function EnquiriesList({ initial, loadError }: { initial: Enquiry
       if (status !== 'All' && r.status !== status) return false;
       if (region !== 'All regions' && r.region !== region) return false;
       if (!query) return true;
-      return [r.name, r.email, r.company, r.reference, r.owner].some((v) => v.toLowerCase().includes(query));
+      return [r.name, r.email, r.company, r.reference, r.owner].some((v) => (v || '').toLowerCase().includes(query));
     });
   }, [rows, q, status, region, showSuspect]);
 
-  async function save(id: string, change: Partial<Pick<EnquiryRow, 'status' | 'owner' | 'notes'>>) {
+  async function save(id: string, change: Partial<Pick<EnquiryRow, 'status' | 'region' | 'owner' | 'notes'>>) {
     setSaving(id);
     setFailed(null);
     try {
@@ -193,7 +192,12 @@ export default function EnquiriesList({ initial, loadError }: { initial: Enquiry
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                         <span className="text-[14.5px] font-semibold text-ink-900 truncate">{r.name}</span>
-                        <span className="text-[13.5px] text-ink-500 truncate">{r.company}</span>
+                        <span className="text-[13.5px] text-ink-500 truncate">{r.buyer === 'individual' ? 'Individual' : r.company}</span>
+                        {r.buyer === 'individual' && (
+                          <span className="inline-flex items-center gap-1 text-[11px] text-violet-800 border border-violet-200 bg-violet-50 rounded-full px-2 py-0.5">
+                            <User className="w-3 h-3" /> Individual licence
+                          </span>
+                        )}
                         {r.suspect && (
                           <span className="text-[11px] text-amber-800 border border-amber-200 bg-amber-50 rounded-full px-2 py-0.5">
                             Possible spam
@@ -226,10 +230,8 @@ export default function EnquiriesList({ initial, loadError }: { initial: Enquiry
                       <dl className="grid grid-cols-[120px_1fr] gap-x-3 gap-y-2 text-[13.5px] pt-4">
                         <Field label="Email" value={<a className="text-brand-700 underline underline-offset-2" href={`mailto:${r.email}`}>{r.email}</a>} />
                         <Field label="Phone" value={r.phone} />
-                        <Field label="Job title" value={r.jobTitle} />
-                        <Field label="Based in" value={r.location} />
-                        <Field label="Team size" value={r.teamSize} />
-                        <Field label="Interested in" value={r.interests.join(', ')} />
+                        <Field label="Licence for" value={r.buyer === 'individual' ? 'An individual' : `A company: ${r.company}`} />
+                        <Field label="Time zone" value={r.timezone} />
                         <Field label="Message" value={r.message} />
                         <Field label="Asked from" value={r.source} />
                         <Field label="Slot booked" value={r.slotBookedAt ? <When iso={r.slotBookedAt} /> : ''} />
@@ -237,6 +239,18 @@ export default function EnquiriesList({ initial, loadError }: { initial: Enquiry
                       </dl>
 
                       <div className="pt-4 space-y-3">
+                        <label className="block text-[12.5px] font-medium text-ink-600">
+                          Sales region <span className="font-normal text-ink-400">(guessed from the visitor's time zone; correct it if needed)</span>
+                          <select
+                            value={r.region}
+                            onChange={(e) => save(r._id, { region: e.target.value })}
+                            className="mt-1 w-full h-10 px-3 rounded-xl border border-ink-200 bg-white text-[13.5px]"
+                          >
+                            {ENQUIRY_REGIONS.map((x) => (
+                              <option key={x}>{x}</option>
+                            ))}
+                          </select>
+                        </label>
                         <div className="grid sm:grid-cols-2 gap-3">
                           <label className="block text-[12.5px] font-medium text-ink-600">
                             Status

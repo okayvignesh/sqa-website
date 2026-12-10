@@ -2,9 +2,9 @@ import CustomerSuccessPage from '../../src/redesign/pages/CustomerSuccessPage';
 import { BreadcrumbJsonLd, buildMetadata } from '../../src/lib/seo';
 
 export const metadata = buildMetadata({
-  title: 'Customer Success',
+  title: 'Customers',
   description:
-    'How Fortune 100 quality teams use SimplifyQA to cut regression cycles, scale automation, and ship with confidence.',
+    'The enterprises that run their testing on SimplifyQA, across banking, airlines, mobility, healthcare, pharma, education and public services.',
   path: '/customer-success',
   image: '/customer-success/opengraph-image',
 });
@@ -12,7 +12,7 @@ export const metadata = buildMetadata({
 export default function Page() {
   return (
     <>
-      <BreadcrumbJsonLd trail={[{ name: 'Home', path: '/' }, { name: 'Customer Success', path: '/customer-success' }]} />
+      <BreadcrumbJsonLd trail={[{ name: 'Home', path: '/' }, { name: 'Customers', path: '/customer-success' }]} />
       <CustomerSuccessPage />
     </>
   );

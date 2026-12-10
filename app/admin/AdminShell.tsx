@@ -6,9 +6,8 @@ import { useState } from 'react';
 import {
   LayoutDashboard,
   FileText,
-  Image as ImageIcon,
   Inbox,
-  Settings,
+  Newspaper,
   LogOut,
   ChevronDown,
   ExternalLink,
@@ -24,10 +23,9 @@ type Props = {
 const NAV = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
   { href: '/admin/posts', label: 'Posts', icon: FileText },
+  { href: '/admin/newsletters', label: 'Newsletters', icon: Newspaper },
   { href: '/admin/enquiries', label: 'Enquiries', icon: Inbox },
-  { href: '/admin/media', label: 'Media', icon: ImageIcon, disabled: true },
-  { href: '/admin/settings', label: 'Settings', icon: Settings, disabled: true },
-];
+] as Array<{ href: string; label: string; icon: typeof LayoutDashboard; exact?: boolean; disabled?: boolean }>;
 
 export default function AdminShell({ user, children }: Props) {
   const pathname = usePathname() ?? '/';

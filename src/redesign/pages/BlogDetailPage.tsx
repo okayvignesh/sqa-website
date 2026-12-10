@@ -2,12 +2,14 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Calendar, Clock, Share2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar, Clock } from 'lucide-react';
 import {
   Container, Eyebrow, GradientOrb, Reveal,
 } from '../../design';
 import CTA from '../sections/CTA';
 import type { PublicPost } from '../../lib/posts';
+import { ShareButton } from '../newsletters/NewsletterPages';
+import '../newsletters/prose.css';
 
 type Props = { post: PublicPost; related?: PublicPost[] };
 
@@ -87,9 +89,7 @@ export default function BlogDetailPage({ post, related = [] }: Props) {
             <Link href="/blog" className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-ink-700 hover:text-ink-900">
               <ArrowLeft className="w-3.5 h-3.5" /> Back to all posts
             </Link>
-            <button className="btn-ghost h-9 px-4 text-[12.5px]">
-              <Share2 className="w-3.5 h-3.5" /> Share
-            </button>
+            <ShareButton title={post.title} />
           </div>
         </Container>
       </article>

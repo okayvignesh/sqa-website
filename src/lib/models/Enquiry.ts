@@ -1,5 +1,5 @@
 import mongoose, { Schema, type InferSchemaType, type Model } from 'mongoose';
-import { ENQUIRY_KINDS, ENQUIRY_REGIONS, ENQUIRY_STATUSES } from '../enquiryFields';
+import { BUYERS, ENQUIRY_KINDS, ENQUIRY_REGIONS, ENQUIRY_STATUSES } from '../enquiryFields';
 
 /* One row per person who asked for a demo or sent a message from the website.
    The sales team works these from /admin/enquiries: owner, status and notes. */
@@ -18,16 +18,16 @@ const EnquirySchema = new Schema(
     reference: { type: String, required: true, unique: true, index: true },
     kind: { type: String, enum: ENQUIRY_KINDS, default: 'demo', index: true },
 
+    // who the licence is for: a company (enterprise licence) or one person (individual licence)
+    buyer: { type: String, enum: BUYERS, default: 'company', index: true },
     name: { type: String, required: true },
     email: { type: String, required: true, index: true },
-    company: { type: String, required: true },
-    jobTitle: { type: String, default: '' },
+    company: { type: String, default: '' },
     phone: { type: String, default: '' },
-    location: { type: String, default: '' },
-    region: { type: String, enum: ENQUIRY_REGIONS, default: 'Other', index: true },
-    teamSize: { type: String, default: '' },
-    interests: { type: [String], default: [] },
     message: { type: String, default: '' },
+    // the browser's time zone, and the sales region guessed from it (the team can correct it)
+    timezone: { type: String, default: '' },
+    region: { type: String, enum: ENQUIRY_REGIONS, default: 'Other', index: true },
 
     // where on the site the enquiry came from
     source: { type: String, default: '' },

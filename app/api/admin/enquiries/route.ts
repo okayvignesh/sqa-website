@@ -7,8 +7,8 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const COLUMNS = [
-  'reference', 'createdAt', 'kind', 'status', 'owner', 'name', 'email', 'company', 'jobTitle', 'phone',
-  'location', 'region', 'teamSize', 'interests', 'message', 'source', 'slotBookedAt', 'notes', 'suspect',
+  'reference', 'createdAt', 'kind', 'buyer', 'status', 'owner', 'name', 'email', 'company', 'phone',
+  'region', 'timezone', 'message', 'source', 'slotBookedAt', 'notes', 'suspect',
 ] as const;
 
 // Quote every cell, and stop spreadsheet programs from running a cell that starts like a formula.

@@ -1,7 +1,7 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import BlogDetailPage from '../../../src/redesign/pages/BlogDetailPage';
-import { getPostBySlug, listPosts } from '../../../src/lib/posts';
+import { NEWSLETTER_CATEGORY, getPostBySlug, listPosts } from '../../../src/lib/posts';
 import { SITE_NAME, SITE_TWITTER, SITE_URL, absoluteUrl } from '../../../src/lib/site';
 
 export const dynamic = 'force-dynamic';
@@ -53,6 +53,8 @@ export default async function Page({ params }: Props) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) notFound();
+  // Newsletters have their own section.
+  if (post.category === NEWSLETTER_CATEGORY) permanentRedirect(`/newsletters/${post.slug}`);
 
   const all = await listPosts();
   const related = all

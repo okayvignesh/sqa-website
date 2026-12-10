@@ -24,17 +24,17 @@ export default function ContactPage() {
           <div className="grid lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-16 items-start">
             <div>
               <Reveal>
-                <Eyebrow icon={<MessageSquare className="w-3.5 h-3.5" />}>Talk to us</Eyebrow>
+                <Eyebrow icon={<MessageSquare className="w-3.5 h-3.5" />}>Contact sales</Eyebrow>
               </Reveal>
               <Reveal delay={0.05}>
                 <h1 className="mt-6 font-display text-display-lg leading-[1.12] pb-[0.06em] text-ink-900 text-balance">
-                  Let's see SimplifyQA on your <span className="gradient-text">real workflows</span>.
+                  Talk to the team behind <span className="gradient-text">SimplifyQA</span>.
                 </h1>
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-5 text-[18px] text-ink-500 leading-relaxed max-w-xl">
-                  Book a 30-minute walkthrough with our solutions team, or send us a message.
-                  Real workflows, real answers. We reply the same working day.
+                  For a company licence or one for yourself: book a demo or send a message.
+                  A person from our team replies the same working day.
                 </p>
               </Reveal>
 
@@ -94,8 +94,8 @@ export default function ContactPage() {
               </Reveal>
               <Reveal delay={0.1}>
                 <p className="mt-4 text-[16px] text-ink-500 leading-relaxed max-w-md">
-                  A question about the product, pricing, a partnership or support. Your message goes to our
-                  team and you get a reference to quote.
+                  A question about the product, an enterprise or individual licence, a partnership or
+                  support. Your message goes to our team and you get a reference to quote.
                 </p>
               </Reveal>
             </div>
@@ -197,7 +197,7 @@ function BookDemoCard() {
         <div className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-brand-700">
           Book a live demo
         </div>
-        <div className="text-[15px] font-semibold text-ink-900">30 minutes · pick a slot</div>
+        <div className="text-[15px] font-semibold text-ink-900">Pick a slot that suits you</div>
         <div className="text-[12.5px] text-ink-500 mt-0.5">
           A solutions engineer runs it on your workflow.
         </div>

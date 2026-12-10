@@ -1,3 +1,4 @@
 simplifyqa-website
 
-Live scenes, the new pages and the enquiry flow are described in [docs/live-scenes.md](docs/live-scenes.md).
+- [How the website is built and maintained](docs/maintaining-the-website.md)
+- [What the live-scenes branch changes](docs/live-scenes.md)
