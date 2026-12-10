@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   FileText,
   Image as ImageIcon,
+  Inbox,
   Settings,
   LogOut,
   ChevronDown,
@@ -23,6 +24,7 @@ type Props = {
 const NAV = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
   { href: '/admin/posts', label: 'Posts', icon: FileText },
+  { href: '/admin/enquiries', label: 'Enquiries', icon: Inbox },
   { href: '/admin/media', label: 'Media', icon: ImageIcon, disabled: true },
   { href: '/admin/settings', label: 'Settings', icon: Settings, disabled: true },
 ];

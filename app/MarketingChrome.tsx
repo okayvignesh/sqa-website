@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Navbar from '../src/redesign/Navbar';
 import Footer from '../src/redesign/Footer';
-import CalendlyModal from '../src/redesign/CalendlyModal';
+import BookDemoModal from '../src/redesign/enquiry/BookDemoModal';
 
 export default function MarketingChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() ?? '/';
@@ -54,8 +54,8 @@ export default function MarketingChrome({ children }: { children: React.ReactNod
         <Footer />
       )}
 
-      {/* Global "Book a demo" modal (opened via `sq:book-demo` event) */}
-      <CalendlyModal />
+      {/* Global "Book a demo" dialog (opened via the `sq:book-demo` event): enquiry form, then the calendar */}
+      <BookDemoModal />
     </div>
   );
 }
