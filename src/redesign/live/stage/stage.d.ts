@@ -37,3 +37,10 @@ export declare class Stage {
   static all: Set<Stage>;
 }
 export default Stage;
+
+/** The timing hooks found inside one drawn screen (data-at, data-type, data-add, data-cur, data-w). */
+export type BeatIndex = { el: HTMLElement; [key: string]: unknown };
+/** Collect the timing hooks inside an element. Call again after its HTML changes. */
+export declare function indexBeat(el: HTMLElement): BeatIndex;
+/** Draw the screen as it is at moment u, from 0 (start) to 1 (end). */
+export declare function applyBeat(beat: BeatIndex, u: number): void;

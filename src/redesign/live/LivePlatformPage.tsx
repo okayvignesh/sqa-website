@@ -1,12 +1,14 @@
 'use client';
 
-/* /platform: seven areas on one page. Choose an area and its scenes play on the stage. */
+/* /platform: seven areas on one page. Choose an area and its scenes play on the stage.
+   Below them, the capabilities band shows what sits under every test. */
 
 import { useEffect, useRef, useState } from 'react';
 import { Layers, Play } from 'lucide-react';
 import Stage, { type StageHandle } from './Stage';
 import { SCENES } from './stage/scenes';
 import { KitIcon, LiveCTA, LivePage } from './parts';
+import Capabilities from './Capabilities';
 import { AREAS } from './data';
 
 const slug = (name: string) => name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-');
@@ -106,6 +108,8 @@ export default function LivePlatformPage() {
           </div>
         </div>
       </section>
+      <Capabilities />
+      <div style={{ height: 70 }} />
       <LiveCTA />
     </LivePage>
   );

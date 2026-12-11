@@ -1,20 +1,18 @@
 'use client';
 
-/* The home page: six sections, each beside a live stage or a control the visitor can operate.
-   Hero, technology showcase, AI, roles, set-up, demo wall; then what shipped recently and the closing call. */
+/* The home page: each section sits beside a live stage or a control the visitor can operate.
+   Hero, technology showcase, capabilities, AI, roles, set-up, demo wall; then what is coming and the closing call. */
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import Link from 'next/link';
-import {
-  ArrowRight, ChevronLeft, ChevronRight, Clock, FlaskConical, Link2, PenLine, Play, Sparkles, User,
-} from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, FlaskConical, Link2, PenLine, Play, Sparkles, User } from 'lucide-react';
 import Stage, { stageFontClass, type StageHandle } from './Stage';
 import { SCENE_ORDER, TECH } from './stage/scenes';
 import { sqWin, stepCard, stepHead } from './stage/kit';
-import { KitIcon, LiveCTA, LivePage, SceneCard, Seg } from './parts';
-import {
-  ASSISTANTS, DEPLOYMENT, ORBIT_INNER, ORBIT_OUTER, PROOF, ROLES, RUN_ON, SHIPPED, type Satellite,
-} from './data';
+import { Figure, KitIcon, LiveCTA, LivePage, SceneCard, Seg } from './parts';
+import Capabilities from './Capabilities';
+import Roadmap from './Roadmap';
+import { ASSISTANTS, DEPLOYMENT, ORBIT_INNER, ORBIT_OUTER, PROOF, ROLES, RUN_ON, type Satellite } from './data';
 import { EXAMPLES, TECHNOLOGIES, draftFlow, type Draft, type Technology } from './draft';
 import { draftWithAi } from './assist';
 import { openBookDemo } from '../enquiry/bookDemo';
@@ -30,10 +28,18 @@ function Hero() {
         <span className="eyebrow lv-caps">
           <Sparkles /> Plan · Build · Test · Ship
         </span>
-        <h1>
-          From idea to production.
-          <br />
-          <span className="gradient-text">AI drives every step.</span>
+        {/* each line rises from behind its own edge; see "motion" in live.css */}
+        <h1 className="lv-lines">
+          <span className="ln">
+            {'From idea to production.'.split(' ').map((word, w, all) => (
+              <span key={word} className="wd" style={{ '--w': w } as CSSProperties}>
+                {w < all.length - 1 ? `${word} ` : word}
+              </span>
+            ))}
+          </span>{' '}
+          <span className="ln" style={{ '--w': 4 } as CSSProperties}>
+            <span className="gradient-text">AI drives every step.</span>
+          </span>
         </h1>
         <p className="lv-lede">
           One intelligent workspace to plan projects, engineer quality, automate testing, and accelerate software
@@ -61,7 +67,7 @@ function Hero() {
         <ul className="lv-proof" aria-label="SimplifyQA in numbers">
           {PROOF.map(([figure, label]) => (
             <li key={label}>
-              <b>{figure}</b>
+              <Figure value={figure} />
               {label}
             </li>
           ))}
@@ -71,13 +77,48 @@ function Hero() {
   );
 }
 
-/* ---------- 2. technology showcase: the headline word, the colour and the scene change together ---------- */
+/* ---------- 2. technology showcase: the headline word, the colour, the dock and the scene change together ----------
+   The eight technologies are a dock of glossy tiles. The demo of one plays on the stage below; its tile
+   is lifted and the ring round it fills as the demo plays, then the next technology takes over, round
+   and round. Picking a tile plays that technology, and the round carries on from there. */
 function TechShowcase() {
   const keys = useMemo(() => Object.keys(TECH), []);
   const [i, setI] = useState(0);
-  const auto = useRef(true); // moves on by itself until the visitor picks a technology
   const stage = useRef<StageHandle>(null);
+  const dock = useRef<HTMLDivElement>(null);
   const k = keys[i];
+
+  // the ring round the playing tile follows the scene on the stage, while the dock is on the screen
+  useEffect(() => {
+    const el = dock.current;
+    if (!el) return;
+    let frame = 0;
+    const paint = () => {
+      el.style.setProperty('--p', (stage.current?.progress() ?? 0).toFixed(4));
+      frame = requestAnimationFrame(paint);
+    };
+    const io = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        if (!frame) frame = requestAnimationFrame(paint);
+      } else if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  // on a narrow screen the dock scrolls sideways: keep the playing tile in the middle (only the dock moves)
+  useEffect(() => {
+    const el = dock.current;
+    const item = el?.children[i] as HTMLElement | undefined;
+    if (!el || !item || el.scrollWidth <= el.clientWidth + 1) return;
+    el.scrollTo({ left: item.offsetLeft - (el.clientWidth - item.offsetWidth) / 2, behavior: 'smooth' });
+  }, [i]);
 
   return (
     <section className="lv-sec" id="tech" style={{ '--tech': TECH[k][1] } as CSSProperties}>
@@ -99,23 +140,30 @@ function TechShowcase() {
           <p className="lv-lede">
             Eight technologies, one way of working. Pick one and watch a business flow become a test, step by step.
           </p>
-          <div className="lv-pills" role="tablist" aria-label="Technology">
+          <div className="lv-dock" role="tablist" aria-label="Technology" ref={dock}>
             {keys.map((key, j) => (
               <button
                 key={key}
                 type="button"
                 role="tab"
-                className="lv-pill tech"
+                className="lv-dock-b"
                 aria-selected={j === i}
                 style={{ '--c': TECH[key][1] } as CSSProperties}
-                onClick={() => {
-                  auto.current = false;
-                  if (j === i) stage.current?.restart();
-                  else setI(j);
-                }}
+                onClick={() => (j === i ? stage.current?.restart() : setI(j))}
               >
-                <KitIcon name={key} />
-                {TECH[key][0]}
+                <span className="lv-dock-r">
+                  {/* the technology is named in data-k, never in a class: see "Style names" in the guide */}
+                  <span className="lv-dock-t" data-k={key}>
+                    {key === 'sap' ? (
+                      // drawn, not a picture; hidden from screen readers so the button is read once, by its label
+                      <b aria-hidden>SAP</b>
+                    ) : (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={`/stage/tech/${key}.svg`} alt="" draggable={false} />
+                    )}
+                  </span>
+                </span>
+                <span className="lv-dock-l">{TECH[key][0]}</span>
               </button>
             ))}
           </div>
@@ -125,7 +173,6 @@ function TechShowcase() {
           scene={`t_${k}`}
           hold={1800}
           onEnd={() => {
-            if (!auto.current) return false;
             setI((n) => (n + 1) % keys.length);
             return true;
           }}
@@ -551,38 +598,17 @@ function DemoWall() {
   );
 }
 
-/* ---------- recently shipped ---------- */
-function Shipped() {
-  return (
-    <section style={{ padding: '30px 0 40px' }}>
-      <div className="lv-wrap">
-        <span className="eyebrow" style={{ marginBottom: 14 }}>
-          <Clock /> Recently shipped
-        </span>
-        <div className="lv-shipped">
-          {SHIPPED.map((s) => (
-            <div key={s.name}>
-              <small>{s.when}</small>
-              <b>{s.name}</b>
-              <span>{s.text}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export default function LiveHomePage() {
   return (
     <LivePage>
       <Hero />
       <TechShowcase />
+      <Capabilities />
       <AiOnce />
       <Roles />
       <Setup />
       <DemoWall />
-      <Shipped />
+      <Roadmap />
       <LiveCTA />
     </LivePage>
   );

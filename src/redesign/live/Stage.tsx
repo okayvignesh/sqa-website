@@ -37,6 +37,8 @@ export type StageHandle = {
   restart: () => void;
   /** Load a scene by id and play it from the start. */
   play: (id: string) => void;
+  /** How far the scene has played, from 0 to 1. */
+  progress: () => number;
 };
 
 type Props = {
@@ -125,6 +127,10 @@ const Stage = forwardRef<StageHandle, Props>(function Stage(
         if (s?.id) s.load(s.id, { play: true, t: 0 });
       },
       play: (id: string) => engine.current?.load(id, { play: true, t: 0 }),
+      progress: () => {
+        const s = engine.current;
+        return s && s.total ? Math.max(0, Math.min(1, s.t / s.total)) : 0;
+      },
     }),
     [],
   );
