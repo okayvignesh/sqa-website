@@ -20,8 +20,10 @@ const voice = (v: Voice) =>
   `<p><em>${v.title} · ${v.seat}</em></p>` +
   p(...v.text);
 
-/* Twelve colleagues, in the order of the campaign. Positions and words follow the campaign's review
-   folder ("SimplifyQA 10 Years - Simple", 11 Dec 2026): one "LinkedIn post text" per person. The words are each person's draft: change a piece here when its owner changes it.
+/* Twelve colleagues. Positions and words follow the campaign's review folder ("SimplifyQA 10 Years -
+   Simple", 11 Dec 2026): one "LinkedIn post text" per person. The order is the campaign's, with one
+   difference asked for by the Product Owner: on the website Naveen Kumar R S stands after the three
+   co-founders (the campaign lists him last). The words are each person's draft: change a piece here when its owner changes it.
    A photo is shown only where the company site has one. Titles are HTML: write & as &amp;. */
 const VOICES: Voice[] = [
   {
@@ -50,6 +52,15 @@ const VOICES: Voice[] = [
       'On that road we met banks, insurers and healthcare companies. They cannot take shortcuts. Neither did we.',
       'Ten years of forks have taught me that strategy is mostly the roads you decide not to take. The next fork is already here.',
       'Thank you to the customers who took the harder road with us, and to the team that never asked for a shortcut.',
+    ],
+  },
+  {
+    name: 'Naveen Kumar R S', title: 'Engineering Head and Product Owner, SimplifyQA', seat: 'from the backlog', photo: '/people/naveen-kumar-r-s.jpg',
+    text: [
+      'I started in the code: more than 12,000 commits and merges across SimplifyQA since 2018. Today I lead engineering and own the backlog.',
+      'The job changed from how to why. "Record a test from a prompt" is the how. "So a tester starts in minutes, not days" is the why.',
+      'One question never changed: what makes testing simpler?',
+      'Thank you to the developers and testers of SimplifyQA. You are the product.',
     ],
   },
   {
@@ -125,15 +136,6 @@ const VOICES: Voice[] = [
       'One line became many: web, mobile, API. More than 3 million test runs have come down lines like these on SimplifyQA.',
       'People test what they remember. A line tests everything, every time.',
       'Thank you to the automation engineers who keep the line running while everyone else sleeps.',
-    ],
-  },
-  {
-    name: 'Naveen Kumar R S', title: 'Engineering Head and Product Owner, SimplifyQA', seat: 'from the backlog',
-    text: [
-      'I started in the code: more than 12,000 commits and merges across SimplifyQA since 2018. Today I lead engineering and own the backlog.',
-      'The job changed from how to why. "Record a test from a prompt" is the how. "So a tester starts in minutes, not days" is the why.',
-      'One question never changed: what makes testing simpler?',
-      'Thank you to the developers and testers of SimplifyQA. You are the product.',
     ],
   },
 ];

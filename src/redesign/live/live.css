@@ -291,7 +291,8 @@
 .lv-journey small{font:500 13px var(--mono);color:var(--brand-600)}
 .lv-journey b{font:600 18px/1.25 var(--display);letter-spacing:-.01em}
 .lv-journey span{font-size:15px;color:var(--ink-500);max-width:62ch}
-.lv-people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+/* 150px at the least: seven people stand in one row on a desktop, and two side by side on a phone */
+.lv-people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
 .lv-people li{display:grid;gap:10px;align-content:start}
 .lv-people img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;border:1px solid var(--hair);background:var(--ink-100)}
 .lv-people b{display:block;font:600 16px/1.25 var(--display)}

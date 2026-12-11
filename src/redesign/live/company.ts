@@ -23,6 +23,8 @@ export const LEADERS: Person[] = [
   { name: 'Shreya Gupta', title: 'Co-Founder & Chief Platform Officer', photo: '/people/shreya-gupta.jpg' },
   { name: 'Nagaraj M C', title: 'Chief Quality Officer', photo: '/people/nagaraj-m-c.jpg' },
   { name: 'Visakh ST', title: 'Co-Founder & CTO', photo: '/people/visakh-st.jpg' },
+  // after the co-founders, by the Product Owner's instruction (11 Dec 2026); the photo is his LinkedIn portrait
+  { name: 'Naveen Kumar R S', title: 'Engineering Head and Product Owner, SimplifyQA', photo: '/people/naveen-kumar-r-s.jpg' },
   { name: 'Hari Babu Thulluri', title: 'Business Unit Head, Africa, Europe & India', photo: '/people/hari-babu-thulluri.jpg' },
 ];
 

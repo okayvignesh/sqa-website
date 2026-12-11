@@ -31,6 +31,7 @@ Nothing else runs. There is no separate back-end service and no content system t
 | See and work enquiries | Sales and marketing | Admin > Enquiries: owner, status, region, notes, CSV |
 | Wording on the home, platform, MCP, pricing pages | A developer | `src/redesign/live/data.ts` |
 | Company facts, leadership, integrations list, security statements | A developer | `src/redesign/live/company.ts` |
+| A person's photo (About page, newsletter) | A developer | a 480 x 480 JPG in `public/people/`, named after the person; a dark studio backdrop like the others |
 | A demo scene | A developer | `src/redesign/live/stage/scenes.js` |
 | A capability panel: its title and sentence | A developer | `CAPABILITY_TABS` in `src/redesign/live/data.ts` |
 | A capability panel: its small screen | A developer | `src/redesign/live/minis.ts` |
