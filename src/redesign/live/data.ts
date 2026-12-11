@@ -24,7 +24,7 @@ export const ROLES: Role[] = [
     p: [
       ['No-code first', 'Each action becomes a step. Add a custom method when nothing fits.'],
       ['Data and functions', 'One recording, ten rows of data, one shared Login function.'],
-      ['Less upkeep', 'Self-healing locators for web and iOS save the fix to the object repository.'],
+      ['Less upkeep', 'Self-healing on every technology saves the fix to the object repository.'],
     ],
   },
   {
@@ -86,7 +86,7 @@ export type Area = { k: string; s: string; i: string; h: string; f: string[]; sc
 export const AREAS: Area[] = [
   { k: 'Project Management', s: 'Backlog, sprints and releases', i: 'cube', h: 'Plan the work where the tests live.', f: ['Epics, features, user stories and tasks', 'Sprint Board, My Board and release plan', 'Two-way sync with Jira and Azure DevOps'], sc: ['req', 'jira'] },
   { k: 'Test Management', s: 'Test cases, suites and manual runs', i: 'clip', h: 'Manual and automated tests in one place.', f: ['Review and approval on test cases', 'Links to user stories and defects', 'E-signature on manual runs'], sc: ['esign', 'auditor'] },
-  { k: 'Test Automation', s: 'No-code automation for 8 technologies', i: 'flask', h: 'Record once. Mix technologies in one test.', f: ['Web, Android, iOS, Desktop, Mainframe, SAP, API and Database', 'Functions, test data and an object repository', 'Self-healing locators for web and iOS'], sc: ['nocode', 'multi', 'selfheal', 'green', 'devices', 'sap'] },
+  { k: 'Test Automation', s: 'No-code automation for 8 technologies', i: 'flask', h: 'Record once. Mix technologies in one test.', f: ['Web, Android, iOS, Desktop, Mainframe, SAP, API and Database', 'Functions, test data and an object repository', 'Self-healing on every technology'], sc: ['nocode', 'multi', 'selfheal', 'green', 'devices', 'sap'] },
   { k: 'AI Test Assistant', s: 'Tests, data and answers with AI', i: 'spark', h: 'Start from the story, not from a blank page.', f: ['Story Studio writes stories and test cases from a requirement', 'AI DataGen creates test data', 'Runs on the AI provider you choose, with your own model keys'], sc: ['story', 'custom', 'aionce'] },
   { k: 'Defect Management', s: 'Defects logged from failed runs', i: 'bug', h: 'Know why it failed without reading logs.', f: ['Failed runs log defects for you', 'Ask the assistant why a run failed', 'Step screenshots as evidence'], sc: ['whyfail', 'askany', 'deskheal'] },
   { k: 'Release Orchestration', s: 'Execution plans, schedules, CI', i: 'playlist', h: 'Put regression on a schedule.', f: ['Execution plans group your suites', 'Once, every few minutes, hourly, daily, weekly or monthly', 'Any CI tool starts runs through the REST API'], sc: ['nightly', 'mobile'] },
@@ -259,7 +259,7 @@ export const FACTS = [
   'No code is needed: each recorded action becomes a step (object, action, data). A custom method can be added when no action fits.',
   'SimplifyQA MCP connects AI assistants (Claude, Cursor, VS Code with Copilot, Windsurf, Codex, Devin) to SimplifyQA. It creates test cases from user stories, records and runs tests on seven technologies (all except SAP), writes custom methods while recording and explains why a run failed. Nothing is saved until the user clicks Save Testcase. Mobile runs are scheduled in SimplifyQA, not from the assistant. Finding and fixing a failed test from chat works for Desktop tests today.',
   'Story Studio writes user stories and test cases from a requirement. AI DataGen creates test data. AI features run on the AI provider the customer chooses, with their own model keys.',
-  'Self-healing locators work for web and iOS: the fix is saved to the object repository. It is rule-based.',
+  'Self-healing works on web, Android, iOS, desktop and mainframe. During a run, a changed web or iOS locator is found again by itself. Through SimplifyQA MCP, the assistant pulls the failed test case, finds the step that broke, fixes the object and runs the test again. Either way the fix is saved to the object repository.',
   'Runs: local or remote agents, cloud machines or Kubernetes, serial or parallel, with automatic re-run of failed tests. Mobile tests can run on BrowserStack, LambdaTest or Sauce Labs. Schedules: once, every few minutes, hourly, daily, weekly or monthly. Any CI tool can start runs through the REST API.',
   'Integrations: two-way sync with Jira and Azure DevOps; Slack and Microsoft Teams notifications.',
   'Deployment: SaaS in global and India regions, or on-premise. Single sign-on, roles and privileges, audit trail.',
